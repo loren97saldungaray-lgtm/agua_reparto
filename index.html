@@ -132,7 +132,7 @@ function renderClients(){
  }).join(''):'<div class="muted">No hay clientes.</div>';
  $('clientList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editPrice(b.dataset.edit));
  $('clientList').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteClient(b.dataset.delete));
- $('clienteLista').querySelectorAll('[data-borrar-historial]').forEach(b=>b.onclick=()=>deleteHistory(b.dataset.borrarHistorial));
+ $('clientList').querySelectorAll('[data-borrar-historial]').forEach(b=>b.onclick=()=>deleteHistory(b.dataset.borrarHistorial));
 }
 async function addClient(){
  let nombre=$('newName').value.trim(),precio=$('newPrice').value;
