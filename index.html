@@ -30,7 +30,7 @@ const totalEntregados=()=>movs.filter(m=>m.tipo==='entrega').reduce((s,m)=>s+Num
 const envasesPendientes=c=>movs.filter(m=>String(m.cid)===String(c.id)).reduce((s,m)=>s+(m.tipo==='entrega'?Number(m.cantidad||0):m.tipo==='devolucion'?-Number(m.cantidad||0):0),0);
 function status(msg,isError=false){$('syncStatus').textContent=msg;$('syncStatus').style.color=isError?'#b42318':'#167348';}
 function showPending(){ $('loginPanel').classList.add('hidden');$('appWrap').classList.add('hidden');$('pendingPanel').classList.remove('hidden');if(channel){supabase.removeChannel(channel);channel=null;} }
-async function showApp(user){currentUser=user;$('loginPanel').classList.add('hidden');$('pendingPanel').classList.add('hidden');$('appWrap').classList.remove('hidden');$('userLabel').textContent=user.email||'Usuario';status('Verificando permisos…');const {data:member,error}=await supabase.from('business_members').select('role').eq('business_id',BUSINESS_ID).eq('user_id',user.id).maybeSingle();if(error){status('No se pudo verificar el acceso: '+error.message,true);return;}if(!member){showPending();return;}currentRole=member.role; $('adminTab').classList.toggle('hidden',currentRole!=='owner');status('Conectando…');await loadData();subscribe();if(member.role==='owner')loadRequests();}
+async function showApp(user){currentUser=user;$('loginPanel').classList.add('hidden');$('pendingPanel').classList.add('hidden');$('appWrap').classList.remove('hidden');$('userLabel').textContent=user.email||'Usuario';status('Verificando permisos…');const {data:member,error}=await supabase.from('business_members').select('role').eq('business_id',BUSINESS_ID).eq('user_id',user.id).maybeSingle();if(error){status('No se pudo verificar el acceso: '+error.message,true);return;}if(!member){showPending();return;}currentRole=member.role; $('adminTab').classList.toggle('hidden',currentRole!=='propietario');status('Conectando…');await loadData();subscribe();if(member.role==='owner')loadRequests();}
 function showLogin(){ $('appWrap').classList.add('hidden');$('pendingPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden'); if(channel){supabase.removeChannel(channel);channel=null;} }
 async function loadData(){
   status('Actualizando datos…');
@@ -57,7 +57,7 @@ function closeModal(){$('appModal').classList.add('hidden');modalAction=null;}
 function delMov(id){if(!movs.some(m=>String(m.id)===String(id)))return;showModal('Eliminar movimiento','¿Querés eliminar este movimiento?',false,null,async()=>{closeModal();await runSave(supabase.from('movements').delete().eq('id',id).eq('business_id',BUSINESS_ID));});}
 function editarPrecio(id){const c=clientes.find(x=>String(x.id)===String(id));if(!c)return;showModal('Cambiar precio','Nuevo precio por bidón para '+c.nombre,true,String(c.precio),async()=>{let p=$('modalInput').value.trim().replace(',','.');if(p===''||!Number.isFinite(Number(p))||Number(p)<0){$('modalText').textContent='Ingresá un precio válido (0 o mayor).';return;}closeModal();await runSave(supabase.from('clients').update({precio:Number(p)}).eq('id',id).eq('business_id',BUSINESS_ID));});}
 async function delCliente(id){
-if(currentRole!=='owner'){alert('Solo el propietario puede eliminar clientes.');return;}
+if(currentRole!=='propietario'){alert('Solo el propietario puede eliminar clientes.');return;}
 const c=clientes.find(x=>String(x.id)===String(id));
 if(!c)return;
 const tieneMovimientos=movs.some(m=>String(m.cid)===String(id));
