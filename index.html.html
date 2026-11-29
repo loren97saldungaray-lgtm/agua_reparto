@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agua Reparto</title>
+<meta name="theme-color" content="#087eaf">
+<style>
+:root{--blue:#087eaf;--blue2:#e8f6fc;--ink:#153344;--muted:#637887;--line:#dce8ee;--bg:#f4f8fb;--red:#b42318;--green:#117744}
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--blue);color:white;padding:16px max(16px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:1.35rem}header small{opacity:.85}.wrap{max-width:1100px;margin:20px auto;padding:0 14px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #163b4d08}
+h2{font-size:1.15rem;margin:0 0 12px}h3{font-size:1rem;margin:0 0 8px}
+input,select,textarea,button{font:inherit}input,select,textarea{width:100%;padding:10px 12px;border:1px solid #c9d9e2;border-radius:9px;background:white;color:var(--ink)}textarea{min-height:75px}
+button{border:0;border-radius:9px;background:var(--blue);color:white;padding:10px 14px;font-weight:650;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+button.secondary{background:#e9f2f7;color:var(--ink)}button.danger{background:var(--red)}button.success{background:var(--green)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.field{display:grid;gap:6px}.field label{font-weight:600;font-size:.9rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{background:#e7f1f7;color:var(--ink)}.tab.active{background:var(--blue);color:white}
+.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:.86rem}.status{padding:10px;border-radius:9px;background:var(--blue2);margin:10px 0}.error{color:var(--red)}.good{color:var(--green)}
+.list{display:grid;gap:10px}.item{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.item .details{min-width:180px;flex:1}.actions{display:flex;gap:8px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px 6px;vertical-align:top}th{font-size:.9rem}.scroll{overflow-x:auto}.balance{font-size:1.35rem;font-weight:750}.foot{text-align:center;color:var(--muted);padding:24px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.summary-card{background:#f4f8fb;border:1px solid var(--line);border-radius:10px;padding:12px}.summary-card strong{display:block;font-size:1.35rem;margin-top:4px}
+@media(max-width:600px){header{padding:14px}.wrap{margin:12px auto}.panel{padding:13px}.item{align-items:flex-start}button{padding:10px 12px}}
+</style>
+</head>
+<body>
+<header><div><h1>💧 Agua Reparto</h1><small>Clientes, entregas y cobros</small></div><button id="logoutBtn" class="secondary hidden">Cerrar sesión</button></header>
+<div class="wrap">
+<div id="auth" class="panel">
+<h2>Ingresar</h2><div class="grid">
+<div class="field"><label>Correo electrónico</label><input id="email" type="email" autocomplete="email" placeholder="correo@ejemplo.com"></div>
+<div class="field"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña"></div></div>
+<div class="row" style="margin-top:12px"><button id="loginBtn">Ingresar</button><button id="signupBtn" class="secondary">Crear cuenta / solicitar acceso</button></div><div id="authStatus" class="status hidden"></div>
+</div>
+<div id="pending" class="panel hidden"><h2>Solicitud pendiente</h2><p>Tu cuenta está creada. El propietario debe aprobar tu acceso antes de usar Agua Reparto.</p><button id="pendingLogout" class="secondary">Cerrar sesión</button></div>
+<div id="app" class="hidden">
+<div id="status" class="status">Conectando…</div>
+<div class="tabs">
+<button class="tab active" data-tab="clientsTab">Clientes</button><button class="tab" data-tab="movementTab">Entregas / Cobros</button><button class="tab" data-tab="historyTab">Historial</button><button class="tab hidden" id="usersTabBtn" data-tab="usersTab">Usuarios</button>
+</div>
+<section id="clientsTab" class="tabcontent">
+<div class="panel"><h2>Resumen general</h2><div id="generalSummary" class="summary"></div></div>
+<div class="panel"><h2>Agregar cliente</h2><div class="grid">
+<div class="field"><label>Nombre</label><input id="newName" placeholder="Nombre del cliente"></div><div class="field"><label>Teléfono</label><input id="newPhone" placeholder="Teléfono"></div><div class="field"><label>Dirección</label><input id="newAddress" placeholder="Dirección"></div><div class="field"><label>Precio por bidón</label><input id="newPrice" type="number" min="0" step="0.01" placeholder="Precio"></div></div><button id="addClient" style="margin-top:12px">Agregar cliente</button></div>
+<div class="panel"><div class="row"><h2>Clientes</h2><div class="field"><label>Buscar</label><input id="clientSearch" placeholder="Nombre, teléfono o dirección"></div></div><div id="clientList" class="list"></div></div>
+</section>
+<section id="movementTab" class="tabcontent hidden">
+<div class="panel"><h2>Registrar movimiento</h2><div class="grid">
+<div class="field"><label>Cliente</label><select id="movClient"></select></div><div class="field"><label>Tipo</label><select id="movType"><option value="entrega">Entrega</option><option value="devolucion">Devolución</option><option value="cobro">Cobro</option></select></div><div class="field" id="qtyField"><label>Bidones</label><input id="movQty" type="number" min="1" step="1" value="1"></div><div class="field"><label>Fecha</label><input id="movDate" type="date"></div>
+<div class="field" id="totalField"><label>Total de la entrega</label><input id="movTotal" type="number" min="0" step="0.01"></div><div class="field hidden" id="amountField"><label>Importe del cobro</label><input id="movAmount" type="number" min="0" step="0.01"></div></div>
+<div class="field" style="margin-top:12px"><label>Nota</label><textarea id="movNote" placeholder="Observaciones (opcional)"></textarea></div><button id="saveMov" style="margin-top:12px">Guardar movimiento</button></div>
+</section>
+<section id="historyTab" class="tabcontent hidden"><div class="panel"><h2>Historial</h2><div class="grid"><div class="field"><label>Cliente</label><select id="histFilter"></select></div><div class="field"><label>Desde</label><input id="histFrom" type="date"></div><div class="field"><label>Hasta</label><input id="histTo" type="date"></div></div><div id="historyList" style="margin-top:14px"></div></div></section>
+<section id="usersTab" class="tabcontent hidden"><div class="panel"><h2>Solicitudes de acceso</h2><div id="requestList"></div></div><div class="panel"><h2>Usuarios aprobados</h2><div id="memberList"></div></div></section>
+</div>
+<div class="foot">Agua Reparto · Datos compartidos</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{
+const SUPABASE_URL='https://bvydyqoioiplihdqddbg.supabase.co';
+const SUPABASE_KEY='sb_publishable_R4nSoP6KAjvEg5cbwng2YQ_rDPGeodz';
+const BUSINESS_ID='11111111-1111-4111-8111-111111111111';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let user=null,role=null,clients=[],movements=[],members=[],requests=[];
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:2}).format(Number(n||0));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+$('movDate').value=today();
+function message(id,text,isErr=false){$(id).textContent=text;$(id).classList.remove('hidden');$(id).classList.toggle('error',isErr);}
+function setStatus(t,e=false){message('status',t,e);}
+function showAuth(){ $('auth').classList.remove('hidden');$('pending').classList.add('hidden');$('app').classList.add('hidden');$('logoutBtn').classList.add('hidden');role=null;}
+function showPending(){ $('auth').classList.add('hidden');$('pending').classList.remove('hidden');$('app').classList.add('hidden');$('logoutBtn').classList.add('hidden');}
+function showApp(){ $('auth').classList.add('hidden');$('pending').classList.add('hidden');$('app').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('usersTabBtn').classList.toggle('hidden',role!=='owner');}
+async function signOut(){await sb.auth.signOut();user=null;role=null;showAuth();}
+$('logoutBtn').onclick=signOut;$('pendingLogout').onclick=signOut;
+$('loginBtn').onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)message('authStatus',error.message,true);};
+$('signupBtn').onclick=async()=>{const email=$('email').value.trim(),password=$('password').value;if(!email||!password){message('authStatus','Ingresá correo y contraseña.',true);return;}const {data,error}=await sb.auth.signUp({email,password});if(error){message('authStatus',error.message,true);return;}if(data.user){const {error:re}=await sb.from('access_requests').insert({business_id:BUSINESS_ID,user_id:data.user.id,email});if(re){message('authStatus','Cuenta creada, pero no se pudo enviar la solicitud: '+re.message,true);}else message('authStatus','Cuenta creada. Solicitud enviada al propietario. Si se requiere confirmar el correo, revisá tu bandeja.');}};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tabcontent').forEach(x=>x.classList.add('hidden'));b.classList.add('active');$(b.dataset.tab).classList.remove('hidden');});
+function updateMovementFields(){
+ const tipo=$('movType').value,cobro=tipo==='cobro',entrega=tipo==='entrega';
+ $('qtyField').classList.toggle('hidden',cobro);
+ $('totalField').classList.toggle('hidden',!entrega);
+ $('amountField').classList.toggle('hidden',!cobro);
+ $('qtyField').querySelector('label').textContent=tipo==='devolucion'?'Bidones devueltos':'Bidones entregados';
+ $('totalField').querySelector('label').textContent='Total de la entrega';
+}
+$('movType').onchange=updateMovementFields;
+$('clientSearch').oninput=renderClients;
+async function load(){
+ setStatus('Cargando datos…');
+ let [c,m,mem,req]=await Promise.all([
+ sb.from('clients').select('*').eq('business_id',BUSINESS_ID).order('nombre'),
+ sb.from('movements').select('*').eq('business_id',BUSINESS_ID).order('fecha',{ascending:false}).order('created_at',{ascending:false}),
+ sb.from('business_members').select('*').eq('business_id',BUSINESS_ID),
+ role==='owner'?sb.from('access_requests').select('*').eq('business_id',BUSINESS_ID).order('created_at'):Promise.resolve({data:[],error:null})
+ ]);
+ if(c.error||m.error||mem.error){setStatus('Error cargando datos: '+(c.error?.message||m.error?.message||mem.error?.message),true);return;}
+ clients=c.data||[];movements=m.data||[];members=mem.data||[];requests=req.data||[];
+ if(req.error)setStatus('No se pudieron cargar las solicitudes: '+req.error.message,true);else setStatus(role==='owner'?'Datos sincronizados · Acceso de propietario.':'Datos sincronizados.');
+ renderClients();renderSummary();renderSelects();renderHistory();if(role==='owner')renderAdmin();
+}
+function clientMovs(cid){return movements.filter(x=>String(x.cid)===String(cid));}
+function balance(cid){return clientMovs(cid).reduce((sum,m)=>sum+(m.tipo==='entrega'?Number(m.total||0):(['cobro','pago'].includes(m.tipo)?-Number(m.monto||0):0)),0);}
+function bottleCounts(cid){
+ const ms=clientMovs(cid);
+ const entregados=ms.filter(m=>m.tipo==='entrega').reduce((s,m)=>s+Number(m.cantidad||0),0);
+ const devueltos=ms.filter(m=>m.tipo==='devolucion').reduce((s,m)=>s+Number(m.cantidad||0),0);
+ return {entregados,devueltos,pendientes:entregados-devueltos};
+}
+function renderSummary(){
+ const entregados=movements.filter(m=>m.tipo==='entrega').reduce((s,m)=>s+Number(m.cantidad||0),0);
+ const devueltos=movements.filter(m=>m.tipo==='devolucion').reduce((s,m)=>s+Number(m.cantidad||0),0);
+ const cobrados=movements.filter(m=>['cobro','pago'].includes(m.tipo)).reduce((s,m)=>s+Number(m.monto||0),0);
+ const deuda=clients.reduce((s,c)=>s+balance(c.id),0);
+ $('generalSummary').innerHTML=`
+ <div class="summary-card">Bidones entregados<strong>${entregados}</strong></div>
+ <div class="summary-card">Bidones devueltos<strong>${devueltos}</strong></div>
+ <div class="summary-card">Bidones pendientes<strong>${entregados-devueltos}</strong></div>
+ <div class="summary-card">Dinero cobrado<strong>${money(cobrados)}</strong></div>
+ <div class="summary-card">Deuda pendiente<strong>${money(deuda)}</strong></div>`;
+}
+function renderClients(){
+ const q=$('clientSearch').value.toLowerCase();
+ const arr=clients.filter(c=>[c.nombre,c.telefono,c.direccion].join(' ').toLowerCase().includes(q));
+ $('clientList').innerHTML=arr.length?arr.map(c=>{
+  const b=bottleCounts(c.id);
+  return `<div class="item"><div class="details"><strong>${esc(c.nombre)}</strong><div class="muted small">${esc(c.telefono||'—')} · ${esc(c.direccion||'—')}</div><div>Precio: ${money(c.precio)} · Saldo: <span class="balance">${money(balance(c.id))}</span></div><div class="small">Bidones: ${b.entregados} entregados · ${b.devueltos} devueltos · ${b.pendientes} pendientes</div></div><div class="actions"><button class="secondary" data-edit="${esc(c.id)}">Cambiar precio</button>${role==='owner'?`<button class="danger" data-delete="${esc(c.id)}">Eliminar</button>`:''}</div></div>`;
+ }).join(''):'<div class="muted">No hay clientes.</div>';
+ $('clientList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editPrice(b.dataset.edit));
+ $('clientList').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteClient(b.dataset.delete));
+}
+async function addClient(){
+ let nombre=$('newName').value.trim(),precio=$('newPrice').value;
+ if(!nombre||precio===''||Number(precio)<0){alert('Ingresá un nombre y un precio válido.');return;}
+ let {error}=await sb.from('clients').insert({business_id:BUSINESS_ID,nombre,telefono:$('newPhone').value.trim(),direccion:$('newAddress').value.trim(),precio:Number(precio)});
+ if(error){alert('No se pudo agregar: '+error.message);return;}
+ $('newName').value=$('newPhone').value=$('newAddress').value=$('newPrice').value='';
+ await load();
+}
+$('addClient').onclick=addClient;
+async function editPrice(id){
+ let c=clients.find(x=>String(x.id)===String(id));if(!c)return;
+ let v=prompt('Nuevo precio por bidón para '+c.nombre,c.precio);if(v===null)return;
+ v=v.trim().replace(',','.');
+ if(v===''||!Number.isFinite(Number(v))||Number(v)<0){alert('Ingresá un precio válido.');return;}
+ let {error}=await sb.from('clients').update({precio:Number(v)}).eq('id',id).eq('business_id',BUSINESS_ID);
+ if(error)alert('No se pudo cambiar el precio: '+error.message);else await load();
+}
+async function deleteClient(id){
+ if(role!=='owner'){alert('Solo el propietario puede eliminar clientes.');return;}
+ const c=clients.find(x=>String(x.id)===String(id));if(!c)return;
+ if(clientMovs(id).length){alert('Este cliente tiene movimientos. Para proteger el historial, no se puede eliminar.');return;}
+ if(!confirm('¿Eliminar a '+c.nombre+'? Esta acción no se puede deshacer.'))return;
+ const {error}=await sb.from('clients').delete().eq('id',id).eq('business_id',BUSINESS_ID);
+ if(error)alert('No se pudo eliminar: '+error.message);else await load();
+}
+function renderSelects(){
+ const opts=clients.map(c=>`<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join('');
+ $('movClient').innerHTML=opts||'<option value="">Agregá clientes primero</option>';
+ $('histFilter').innerHTML='<option value="">Todos los clientes</option>'+opts;
+}
+$('movClient').onchange=()=>{
+ const c=clients.find(x=>String(x.id)===$('movClient').value);
+ if(c&&$('movType').value==='entrega')$('movTotal').value=(Number(c.precio)*Number($('movQty').value||1)).toFixed(2);
+};
+$('movQty').oninput=$('movClient').onchange;
+$('saveMov').onclick=async()=>{
+ const cid=$('movClient').value,tipo=$('movType').value,fecha=$('movDate').value;
+ if(!cid||!fecha){alert('Elegí cliente y fecha.');return;}
+ let record={id:crypto.randomUUID(),business_id:BUSINESS_ID,cid,tipo,fecha,nota:$('movNote').value.trim()};
+ if(tipo==='entrega'){
+  let cantidad=Number($('movQty').value),total=Number($('movTotal').value);
+  if(!Number.isInteger(cantidad)||cantidad<=0||!Number.isFinite(total)||total<0){alert('Revisá cantidad y total.');return;}
+  record.cantidad=cantidad;record.total=total;record.monto=0;
+ }else if(tipo==='devolucion'){
+  let cantidad=Number($('movQty').value);
+  if(!Number.isInteger(cantidad)||cantidad<=0){alert('Ingresá una cantidad válida de bidones devueltos.');return;}
+  record.cantidad=cantidad;record.total=0;record.monto=0;
+ }else{
+  let monto=Number($('movAmount').value);
+  if(!Number.isFinite(monto)||monto<=0){alert('Ingresá un importe de cobro válido.');return;}
+  record.cantidad=0;record.total=0;record.monto=monto;
+ }
+ const {error}=await sb.from('movements').insert(record);
+ if(error){alert('No se pudo guardar: '+error.message);return;}
+ $('movNote').value='';$('movQty').value='1';$('movTotal').value='';$('movAmount').value='';
+ await load();alert('Movimiento guardado.');
+};
+function movementLabel(tipo){return ({entrega:'Entrega',devolucion:'Devolución',cobro:'Cobro',pago:'Cobro'})[tipo]||tipo;}
+function renderHistory(){
+ const filter=$('histFilter').value,from=$('histFrom').value,to=$('histTo').value;
+ let arr=movements.filter(m=>(!filter||String(m.cid)===String(filter))&&(!from||m.fecha>=from)&&(!to||m.fecha<=to));
+ $('historyList').innerHTML=arr.length?`<div class="scroll"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Tipo</th><th>Cant.</th><th>Importe</th><th>Nota</th></tr></thead><tbody>${arr.map(m=>{let c=clients.find(x=>String(x.id)===String(m.cid));let importe=m.tipo==='entrega'?money(m.total):(['cobro','pago'].includes(m.tipo)?money(m.monto):'—');return `<tr><td>${esc(m.fecha||'')}</td><td>${esc(c?.nombre||'Cliente eliminado')}</td><td>${esc(movementLabel(m.tipo))}</td><td>${esc(m.cantidad||0)}</td><td>${importe}</td><td>${esc(m.nota||'')}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="muted">No hay movimientos para este filtro.</div>';
+}
+$('histFilter').onchange=$('histFrom').onchange=$('histTo').onchange=renderHistory;
+function renderAdmin(){
+ $('requestList').innerHTML=requests.length?requests.map(r=>`<div class="item"><div class="details"><strong>${esc(r.email)}</strong><div class="muted small">${esc(r.created_at||'')}</div></div><button class="success" data-approve="${esc(r.id)}">Aprobar</button></div>`).join(''):'<div class="muted">No hay solicitudes pendientes.</div>';
+ $('requestList').querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>approve(b.dataset.approve));
+ $('memberList').innerHTML=members.map(m=>`<div class="item"><div class="details"><strong>${esc(m.user_id)}</strong><div class="muted small">Rol: ${esc(m.role)}</div></div></div>`).join('')||'<div class="muted">No hay usuarios.</div>';
+}
+async function approve(id){
+ if(role!=='owner'){alert('Solo el propietario.');return;}
+ const r=requests.find(x=>String(x.id)===String(id));if(!r)return;
+ const {error:ins}=await sb.from('business_members').insert({business_id:BUSINESS_ID,user_id:r.user_id,role:'member'});
+ if(ins){alert('No se pudo aprobar (revisá las políticas RLS): '+ins.message);return;}
+ const {error:del}=await sb.from('access_requests').delete().eq('id',id).eq('business_id',BUSINESS_ID);
+ if(del){alert('Usuario aprobado, pero no se pudo quitar la solicitud: '+del.message);}
+ await load();
+}
+$('histFilter').addEventListener('change',renderHistory);
+async function onAuth(u){
+ user=u;if(!u){showAuth();return;}
+ const {data,error}=await sb.from('business_members').select('role').eq('business_id',BUSINESS_ID).eq('user_id',u.id).maybeSingle();
+ if(error){showAuth();message('authStatus','Error verificando acceso: '+error.message,true);return;}
+ if(!data){
+  const {data:rq}=await sb.from('access_requests').select('id').eq('business_id',BUSINESS_ID).eq('user_id',u.id);
+  if(!rq?.length){await sb.from('access_requests').insert({business_id:BUSINESS_ID,user_id:u.id,email:u.email});}
+  showPending();return;
+ }
+ role=String(data.role||'').trim().toLowerCase();showApp();await load();
+}
+sb.auth.onAuthStateChange((event,session)=>{if(session?.user){setTimeout(()=>onAuth(session.user),0);}else showAuth();});
+sb.auth.getSession().then(({data})=>onAuth(data.session?.user||null));
+updateMovementFields();
+})();
+</script>
+</body>
+</html>
