@@ -128,7 +128,7 @@ function renderClients(){
  const arr=clients.filter(c=>[c.nombre,c.telefono,c.direccion].join(' ').toLowerCase().includes(q));
  $('clientList').innerHTML=arr.length?arr.map(c=>{
   const b=bottleCounts(c.id);
-  return `<div class="item"><div class="details"><strong>${esc(c.nombre)}</strong><div class="muted small">${esc(c.telefono||'—')} · ${esc(c.direccion||'—')}</div><div>Precio: ${money(c.precio)} · Saldo: <span class="balance">${money(balance(c.id))}</span></div><div class="small">Bidones: ${b.entregados} entregados · ${b.devueltos} devueltos · ${b.pendientes} pendientes</div></div><div class="actions"><button class="secondary" data-edit="${esc(c.id)}">Cambiar precio</button>${role==='owner'?`<button class="danger" data-delete="${esc(c.id)}">Eliminar</button>`:''}</div></div>`;
+  return `<div class="item"><div class="details"><strong>${esc(c.nombre)}</strong><div class="muted small">${esc(c.telefono||'—')} · ${esc(c.direccion||'—')}</div><div>Precio: ${money(c.precio)} · Saldo: <span class="balance">${money(balance(c.id))}</span></div><div class="small">Bidones: ${b.entregados} entregados · ${b.devueltos} devueltos · ${b.pendientes} pendientes</div></div><div class="actions"><button class="secondary" data-edit="${esc(c.id)}">Cambiar precio</button><button class="danger" data-borrar-historial="${esc(c.id)}">Borrar historial</button>${role==='owner'?`<button class="danger" data-delete="${esc(c.id)}">Eliminar</button>`:''}</div></div>`;
  }).join(''):'<div class="muted">No hay clientes.</div>';
  $('clientList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editPrice(b.dataset.edit));
  $('clientList').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteClient(b.dataset.delete));
