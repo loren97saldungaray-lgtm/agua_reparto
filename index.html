@@ -132,6 +132,7 @@ function renderClients(){
  }).join(''):'<div class="muted">No hay clientes.</div>';
  $('clientList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editPrice(b.dataset.edit));
  $('clientList').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteClient(b.dataset.delete));
+ $('clienteLista').querySelectorAll('[data-borrar-historial]').forEach(b=>b.onclick=()=>deleteHistory(b.dataset.borrarHistorial));
 }
 async function addClient(){
  let nombre=$('newName').value.trim(),precio=$('newPrice').value;
@@ -157,6 +158,31 @@ async function deleteClient(id){
  if(!confirm('¿Eliminar a '+c.nombre+'? Esta acción no se puede deshacer.'))return;
  const {error}=await sb.from('clients').delete().eq('id',id).eq('business_id',BUSINESS_ID);
  if(error)alert('No se pudo eliminar: '+error.message);else await load();
+}
+ async function deleteHistory(id){
+ if(role!=='owner'){
+  alert('Solo el propietario puede borrar el historial.');
+  return;
+ }
+ const c=clients.find(x=>String(x.id)===String(id));
+ if(!c)return;
+ if(!clientMovs(id).length){
+  alert('Este cliente no tiene movimientos para borrar.');
+  return;
+ }
+ if(!confirm('¿Borrar todo el historial de '+c.nombre+'? Esta acción no se puede deshacer.'))return;
+
+ const {error}=await sb.from('movements')
+  .delete()
+  .eq('cid',id)
+  .eq('business_id',BUSINESS_ID);
+
+ if(error){
+  alert('No se pudo borrar el historial: '+error.message);
+ }else{
+  alert('Historial borrado correctamente.');
+  await load();
+ }
 }
 function renderSelects(){
  const opts=clients.map(c=>`<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join('');
