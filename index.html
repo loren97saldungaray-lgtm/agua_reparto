@@ -48,7 +48,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;border-bottom:1p
 </section>
 <section id="movementTab" class="tabcontent hidden">
 <div class="panel"><h2>Registrar movimiento</h2><div class="grid">
-<div class="field"><label>Cliente</label><select id="movClient"></select></div><div class="field"><label>Tipo</label><select id="movType"><option value="entrega">Entrega</option><option value="devolucion">Devolución</option><option value="cobro">Cobro</option></select></div><div class="field" id="qtyField"><label>Bidones</label><input id="movQty" type="number" min="1" step="1" value="1"></div><div class="field"><label>Fecha</label><input id="movDate" type="date"></div>
+<div class="field"><label>Cliente</label><select id="movClient"></select></div><div class="field"><label>Tipo</label><select id="movType"><option value="entrega">Entrega</option><option value="devolucion">Devolución</option><option value="pago">Cobro</option></select></div><div class="field" id="qtyField"><label>Bidones</label><input id="movQty" type="number" min="1" step="1" value="1"></div><div class="field"><label>Fecha</label><input id="movDate" type="date"></div>
 <div class="field" id="totalField"><label>Total de la entrega</label><input id="movTotal" type="number" min="0" step="0.01"></div><div class="field hidden" id="amountField"><label>Importe del cobro</label><input id="movAmount" type="number" min="0" step="0.01"></div></div>
 <div class="field" style="margin-top:12px"><label>Nota</label><textarea id="movNote" placeholder="Observaciones (opcional)"></textarea></div><button id="saveMov" style="margin-top:12px">Guardar movimiento</button></div>
 </section>
