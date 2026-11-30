@@ -78,7 +78,11 @@ footer{text-align:center;padding:25px;color:#8aa0b4;font-size:12px}
 
 <footer>Agua Reparto · Pedidos online</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL='https://bvydyqoioiplihdqddbg.supabase.co';
+const SUPABASE_KEY='sb_publishable_R4nSoP6KAjvEg5cbwng2YQ_rDPGeodz';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const products=[
 {id:1,name:"Bidón de agua 20 L",price:6000,emoji:"💧"},
 {id:2,name:"Agua mineral 2 L",price:1500,emoji:"🧴"},
@@ -124,26 +128,62 @@ if(a){map.href="https://www.google.com/maps/search/?api=1&query="+encodeURICompo
 else{map.style.display="none"}
 }
 document.getElementById("address").addEventListener("input",updateMap);
-function sendOrder(){
+async function sendOrder(){
 let name=document.getElementById("name").value.trim();
 let phone=document.getElementById("phone").value.trim();
 let address=document.getElementById("address").value.trim();
 let notes=document.getElementById("notes").value.trim();
 let items=products.filter(p=>cart[p.id]);
+
 if(!items.length){alert("Agregá al menos un producto al carrito.");return}
 if(!name||!phone||!address){alert("Completá nombre, teléfono y dirección.");return}
+
 let total=products.reduce((s,p)=>s+(cart[p.id]||0)*p.price,0);
-let summary=items.map(p=>p.name+" x "+cart[p.id]).join("\n");
-let success=document.getElementById("success");
-success.style.display="block";
-success.innerHTML="<strong>¡Pedido de prueba confirmado!</strong><br><br>"+
-"Cliente: "+name+"<br>Teléfono: "+phone+"<br>Dirección: "+address+
-"<br><br>"+summary.replace(/\n/g,"<br>")+"<br><br><strong>Total: "+money(total)+"</strong>"+
-(notes?"<br>Observaciones: "+notes:"")+
-"<br><br><a href='https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(address)+"' target='_blank'>📍 Abrir ubicación</a>"+
-"<br><br><small>Esta prueba no envía el pedido a un vendedor.</small>";
-success.scrollIntoView({behavior:"smooth"});
-cart={};renderCart();
+
+let orderItems=items.map(p=>({
+  product_id:p.id,
+  name:p.name,
+  price:p.price,
+  quantity:cart[p.id],
+  subtotal:p.price*cart[p.id]
+}));
+
+let button=document.querySelector(".send");
+button.disabled=true;
+button.textContent="Enviando pedido...";
+
+try{
+  const {error}=await sb.from("online_orders").insert([{
+    customer_name:name,
+    customer_phone:phone,
+    delivery_address:address,
+    notes:notes||null,
+    items:orderItems,
+    total:total
+  }]);
+
+  if(error) throw error;
+
+  let success=document.getElementById("success");
+  success.style.display="block";
+  success.textContent="¡Pedido enviado correctamente! Pronto nos pondremos en contacto para coordinar la entrega. Total: "+money(total);
+  success.scrollIntoView({behavior:"smooth"});
+
+  cart={};
+  renderCart();
+  document.getElementById("name").value="";
+  document.getElementById("phone").value="";
+  document.getElementById("address").value="";
+  document.getElementById("notes").value="";
+  updateMap();
+
+}catch(error){
+  console.error("Error al guardar el pedido:",error);
+  alert("No pudimos enviar el pedido. Revisá tu conexión e intentá nuevamente.");
+}finally{
+  button.disabled=false;
+  button.textContent="Confirmar pedido";
+}
 }
 renderProducts();
 renderCart();
