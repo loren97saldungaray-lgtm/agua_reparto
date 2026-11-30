@@ -1,258 +1,315 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agua Reparto</title>
-<meta name="theme-color" content="#087eaf">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#087eaf">
+<title>Agua Reparto – Pruebas</title>
 <style>
-:root{--blue:#087eaf;--blue2:#e8f6fc;--ink:#153344;--muted:#637887;--line:#dce8ee;--bg:#f4f8fb;--red:#b42318;--green:#117744}
-*{box-sizing:border-box}body{margin:0;font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--blue);color:white;padding:16px max(16px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header h1{margin:0;font-size:1.35rem}header small{opacity:.85}.wrap{max-width:1100px;margin:20px auto;padding:0 14px}
-.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #163b4d08}
-h2{font-size:1.15rem;margin:0 0 12px}h3{font-size:1rem;margin:0 0 8px}
-input,select,textarea,button{font:inherit}input,select,textarea{width:100%;padding:10px 12px;border:1px solid #c9d9e2;border-radius:9px;background:white;color:var(--ink)}textarea{min-height:75px}
-button{border:0;border-radius:9px;background:var(--blue);color:white;padding:10px 14px;font-weight:650;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
-button.secondary{background:#e9f2f7;color:var(--ink)}button.danger{background:var(--red)}button.success{background:var(--green)}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.field{display:grid;gap:6px}.field label{font-weight:600;font-size:.9rem}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{background:#e7f1f7;color:var(--ink)}.tab.active{background:var(--blue);color:white}
-.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:.86rem}.status{padding:10px;border-radius:9px;background:var(--blue2);margin:10px 0}.error{color:var(--red)}.good{color:var(--green)}
-.list{display:grid;gap:10px}.item{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.item .details{min-width:180px;flex:1}.actions{display:flex;gap:8px;flex-wrap:wrap}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px 6px;vertical-align:top}th{font-size:.9rem}.scroll{overflow-x:auto}.balance{font-size:1.35rem;font-weight:750}.foot{text-align:center;color:var(--muted);padding:24px}
-.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.summary-card{background:#f4f8fb;border:1px solid var(--line);border-radius:10px;padding:12px}.summary-card strong{display:block;font-size:1.35rem;margin-top:4px}
-@media(max-width:600px){header{padding:14px}.wrap{margin:12px auto}.panel{padding:13px}.item{align-items:flex-start}button{padding:10px 12px}}
-</style>
-</head>
+:root{--blue:#087eaf;--blue2:#e8f6fc;--ink:#153344;--muted:#637887;--line:#dce8ee;--bg:#f3f7f9;--white:#fff;--green:#16834a;--red:#c43d3d;--orange:#a85a08;--shadow:0 5px 20px #17394b0c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,Arial}header{background:linear-gradient(120deg,#087eaf,#08618c);color:white;padding:18px max(16px,calc((100% - 1050px)/2));box-shadow:var(--shadow)}header .top{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:21px;margin:0}header small{opacity:.85}.wrap{max-width:1050px;margin:auto;padding:14px}.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 12px;position:sticky;top:0;background:var(--bg);z-index:3}.tab{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 13px;border-radius:12px;white-space:nowrap;font-weight:650}.tab.active{background:var(--blue);border-color:var(--blue);color:white}.panel{display:none}.panel.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:0 0 13px;box-shadow:var(--shadow)}.card h2{font-size:17px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:13px}.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:13px}.stat small{color:var(--muted);display:block}.stat strong{font-size:22px;display:block;margin-top:4px;overflow-wrap:anywhere}.field{margin-bottom:11px}label{display:block;font-size:13px;font-weight:650;margin-bottom:5px;color:#355365}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbdbe3;border-radius:10px;font:inherit;background:#fff;color:var(--ink);min-width:0}textarea{min-height:70px;resize:vertical}.btn{border:0;background:var(--blue);color:white;padding:11px 14px;border-radius:10px;font:650 14px system-ui;cursor:pointer}.btn.secondary{background:var(--blue2);color:var(--blue)}.btn.danger{background:#fff0f0;color:var(--red);border:1px solid #f2cccc}.btn.success{background:#e9f7ef;color:var(--green)}.btn.small{padding:7px 10px;font-size:12px}.actions{display:flex;gap:7px;flex-wrap:wrap}.muted{color:var(--muted)}.rowitem{padding:12px 0;border-bottom:1px solid var(--line)}.rowitem:last-child{border-bottom:0}.rowhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.rowhead strong{display:block}.pill{display:inline-block;border-radius:20px;background:var(--blue2);color:var(--blue);padding:3px 8px;font-size:12px;font-weight:700}.money{font-weight:750;font-variant-numeric:tabular-nums}.positive{color:var(--green)}.negative{color:var(--red)}.empty{padding:20px;text-align:center;color:var(--muted)}.notice{background:#fff8e9;border:1px solid #f1dfb7;border-radius:12px;padding:12px;color:#77500e;font-size:13px;line-height:1.45}.hidden{display:none!important}.sectiontitle{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 10px}.sectiontitle h2{margin:0;font-size:17px}.right{text-align:right}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.tabs{top:0}}
+</style></head>
 <body>
-<header><div><h1>💧 Agua Reparto</h1><small>Clientes, entregas y cobros</small></div><button id="logoutBtn" class="secondary hidden">Cerrar sesión</button></header>
+<header><div class="top"><div><h1 id="businessTitle">Agua Reparto</h1><small>Administración simple de tu reparto</small></div><span class="pill" style="background:#ffffff25;color:white">Modo local</span></div></header>
 <div class="wrap">
-<div id="auth" class="panel">
-<h2>Ingresar</h2><div class="grid">
-<div class="field"><label>Correo electrónico</label><input id="email" type="email" autocomplete="email" placeholder="correo@ejemplo.com"></div>
-<div class="field"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña"></div></div>
-<div class="row" style="margin-top:12px"><button id="loginBtn">Ingresar</button><button id="signupBtn" class="secondary">Crear cuenta / solicitar acceso</button></div><div id="authStatus" class="status hidden"></div>
+<nav class="tabs" aria-label="Secciones"><button class="tab active" data-tab="inicio">Resumen</button><button class="tab" data-tab="clientes">Clientes</button><button class="tab" data-tab="movimientos">Entregas y cobros</button><button class="tab" data-tab="historial">Historial</button><button class="tab" data-tab="gastos">Gastos</button><button class="tab" data-tab="informes">Informes</button><button class="tab" data-tab="datos">Datos y ajustes</button></nav>
+<section id="inicio" class="panel active"><div class="sectiontitle"><h2>Resumen de hoy</h2><span id="todayLabel" class="muted"></span></div><div class="stats"><div class="stat"><small>Entregas de hoy</small><strong id="sEntregas">0</strong></div><div class="stat"><small>Bidones devueltos</small><strong id="sDevoluciones">0</strong></div><div class="stat"><small>Importe vendido</small><strong id="sVendido">$0</strong></div><div class="stat"><small>Dinero cobrado</small><strong id="sCobrado">$0</strong></div></div><div class="stats"><div class="stat"><small>Deuda total de clientes</small><strong id="sDeuda">$0</strong></div><div class="stat"><small>Bidones en clientes</small><strong id="sBidones">0</strong></div><div class="stat"><small>Gastos de hoy</small><strong id="sGastos">$0</strong></div><div class="stat"><small>Resultado del día*</small><strong id="sResultado">$0</strong></div></div><div class="notice">*Resultado estimado: ventas registradas menos gastos del día. Los cobros son dinero recibido, no ventas nuevas.</div><div class="card" style="margin-top:13px"><div class="sectiontitle"><h2>Clientes con saldo pendiente</h2><button class="btn secondary small" onclick="showTab('clientes')">Ver clientes</button></div><div id="topDebtors"></div></div></section>
+<section id="clientes" class="panel"><div class="two"><div class="card"><h2>Agregar cliente</h2><form id="clientForm"><div class="field"><label>Nombre *</label><input id="cName" required maxlength="80" placeholder="Nombre del cliente"></div><div class="grid"><div class="field"><label>Teléfono</label><input id="cPhone" inputmode="tel" placeholder="Teléfono"></div><div class="field"><label>Precio por bidón ($)</label><input id="cPrice" type="number" min="0" step="0.01" value="0"></div></div><div class="field"><label>Dirección</label><input id="cAddress" placeholder="Dirección"></div><div class="grid"><div class="field"><label>Días habituales</label><input id="cDays" placeholder="Ej. lunes y jueves"></div><div class="field"><label>Nota</label><input id="cNote" placeholder="Indicaciones"></div></div><button class="btn" type="submit">Guardar cliente</button></form></div><div class="card"><h2>Buscar clientes</h2><div class="field"><input id="clientSearch" placeholder="Buscar por nombre, teléfono o dirección..."></div><div id="clientList"></div></div></div></section>
+<section id="movimientos" class="panel"><div class="two"><div class="card"><h2>Registrar movimiento</h2><form id="movementForm"><div class="field"><label>Cliente *</label><select id="mClient" required></select></div><div class="field"><label>Tipo de movimiento</label><select id="mType"><option value="entrega">Entrega de bidones</option><option value="devolucion">Devolución de bidones</option><option value="pago">Cobro / pago</option></select></div><div class="grid"><div class="field" id="qtyField"><label>Cantidad de bidones</label><input id="mQty" type="number" min="1" step="1" value="1"></div><div class="field" id="amountField"><label>Importe ($)</label><input id="mAmount" type="number" min="0.01" step="0.01" placeholder="0"></div></div><div class="field hidden" id="paymentMethodField">
+ <label>Medio de pago</label>
+ <select id="paymentMethod">
+  <option value="mercadoPagoQR">Mercado Pago</option>
+  <option value="cuentaDNIQR">Cuenta DNI</option>
+ </select>
 </div>
-<div id="pending" class="panel hidden"><h2>Solicitud pendiente</h2><p>Tu cuenta está creada. El propietario debe aprobar tu acceso antes de usar Agua Reparto.</p><button id="pendingLogout" class="secondary">Cerrar sesión</button></div>
-<div id="app" class="hidden">
-<div id="status" class="status">Conectando…</div>
-<div class="tabs">
-<button class="tab active" data-tab="clientsTab">Clientes</button><button class="tab" data-tab="movementTab">Entregas / Cobros</button><button class="tab" data-tab="historyTab">Historial</button><button class="tab hidden" id="usersTabBtn" data-tab="usersTab">Usuarios</button>
+
+<div class="field hidden" id="paymentQRActionField">
+ <button type="button" class="btn secondary" onclick="showPaymentQR()">
+  Mostrar QR para cobrar
+ </button>
 </div>
-<section id="clientsTab" class="tabcontent">
-<div class="panel"><h2>Resumen general</h2><div id="generalSummary" class="summary"></div></div>
-<div class="panel"><h2>Agregar cliente</h2><div class="grid">
-<div class="field"><label>Nombre</label><input id="newName" placeholder="Nombre del cliente"></div><div class="field"><label>Teléfono</label><input id="newPhone" placeholder="Teléfono"></div><div class="field"><label>Dirección</label><input id="newAddress" placeholder="Dirección"></div><div class="field"><label>Precio por bidón</label><input id="newPrice" type="number" min="0" step="0.01" placeholder="Precio"></div></div><button id="addClient" style="margin-top:12px">Agregar cliente</button></div>
-<div class="panel"><div class="row"><h2>Clientes</h2><div class="field"><label>Buscar</label><input id="clientSearch" placeholder="Nombre, teléfono o dirección"></div></div><div id="clientList" class="list"></div></div>
-</section>
-<section id="movementTab" class="tabcontent hidden">
-<div class="panel"><h2>Registrar movimiento</h2><div class="grid">
-<div class="field"><label>Cliente</label><select id="movClient"></select></div><div class="field"><label>Tipo</label><select id="movType"><option value="entrega">Entrega</option><option value="devolucion">Devolución</option><option value="pago">Cobro</option></select></div><div class="field" id="qtyField"><label>Bidones</label><input id="movQty" type="number" min="1" step="1" value="1"></div><div class="field"><label>Fecha</label><input id="movDate" type="date"></div>
-<div class="field" id="totalField"><label>Total de la entrega</label><input id="movTotal" type="number" min="0" step="0.01"></div><div class="field hidden" id="amountField"><label>Importe del cobro</label><input id="movAmount" type="number" min="0" step="0.01"></div></div>
-<div class="field" style="margin-top:12px"><label>Nota</label><textarea id="movNote" placeholder="Observaciones (opcional)"></textarea></div><button id="saveMov" style="margin-top:12px">Guardar movimiento</button></div>
-</section>
-<section id="historyTab" class="tabcontent hidden"><div class="panel"><h2>Historial</h2><div class="grid"><div class="field"><label>Cliente</label><select id="histFilter"></select></div><div class="field"><label>Desde</label><input id="histFrom" type="date"></div><div class="field"><label>Hasta</label><input id="histTo" type="date"></div></div><div id="historyList" style="margin-top:14px"></div></div></section>
-<section id="usersTab" class="tabcontent hidden"><div class="panel"><h2>Solicitudes de acceso</h2><div id="requestList"></div></div><div class="panel"><h2>Usuarios aprobados</h2><div id="memberList"></div></div></section>
+
+<div id="paymentQRPreview" class="hidden"></div>
+ <div class="field"><label>Fecha</label><input id="mDate" type="date" required></div>
+
+<div class="field"><label>Nota</label><input id="mNote" placeholder="Opcional"></div><div id="autoPrice" class="muted" style="font-size:12px;margin-bottom:10px"></div><button class="btn" type="submit">Guardar movimiento</button></form></div><div class="card"><h2>Estado de cuenta</h2><div class="field"><label>Elegir cliente</label><select id="statementClient"></select></div><div id="statement"></div></div></div></section>
+<section id="historial" class="panel"><div class="card"><div class="sectiontitle"><h2>Historial de movimientos</h2><button class="btn secondary small" onclick="exportCSV()">Exportar CSV</button></div><div class="grid"><div class="field"><label>Cliente</label><select id="fClient"><option value="">Todos</option></select></div><div class="field"><label>Tipo</label><select id="fType"><option value="">Todos</option><option value="entrega">Entrega</option><option value="devolucion">Devolución</option><option value="pago">Cobro</option></select></div><div class="field"><label>Desde</label><input id="fFrom" type="date"></div><div class="field"><label>Hasta</label><input id="fTo" type="date"></div></div><div id="historyList"></div></div></section>
+<section id="gastos" class="panel"><div class="two"><div class="card"><h2>Registrar gasto</h2><form id="expenseForm"><div class="field"><label>Descripción *</label><input id="eDesc" required placeholder="Combustible, mantenimiento..."></div><div class="grid"><div class="field"><label>Categoría</label><select id="eCategory"><option>Combustible</option><option>Mantenimiento</option><option>Compra de mercadería</option><option>Servicios</option><option>Otro</option></select></div><div class="field"><label>Importe ($) *</label><input id="eAmount" type="number" min="0.01" step="0.01" required></div></div><div class="field"><label>Fecha</label><input id="eDate" type="date" required></div><button class="btn">Guardar gasto</button></form></div><div class="card"><h2>Gastos registrados</h2><div id="expenseList"></div></div></div></section>
+<section id="informes" class="panel"><div class="card"><h2>Informe mensual</h2><div class="field" style="max-width:240px"><label>Mes</label><input id="reportMonth" type="month"></div><div class="stats"><div class="stat"><small>Bidones entregados</small><strong id="rQty">0</strong></div><div class="stat"><small>Ventas</small><strong id="rSales">$0</strong></div><div class="stat"><small>Cobros</small><strong id="rPayments">$0</strong></div><div class="stat"><small>Gastos</small><strong id="rExpenses">$0</strong></div></div><div class="stat"><small>Resultado estimado del mes (ventas − gastos)</small><strong id="rNet">$0</strong></div><div class="actions" style="margin-top:12px"><button class="btn secondary" onclick="exportCSV()">Exportar movimientos CSV</button><button class="btn secondary" onclick="exportReportCSV()">Exportar informe CSV</button></div></div><div class="card"><h2>Stock de envases</h2><div class="notice">Para llevar un stock real, ingresá el stock inicial. Las entregas descuentan envases disponibles y las devoluciones los vuelven a sumar.</div><div class="grid" style="margin-top:12px"><div class="field"><label>Stock inicial de envases llenos</label><input id="stockInitial" type="number" min="0" step="1"></div><div class="field"><label>Ajuste de stock (+ / −)</label><input id="stockAdjust" type="number" step="1" placeholder="Ej. 10 o -2"></div></div><div class="actions"><button class="btn" onclick="saveStock()">Guardar stock</button><button class="btn secondary" onclick="applyAdjustment()">Aplicar ajuste</button></div><p>Stock estimado de envases llenos: <strong id="stockNow">0</strong></p><p>Envases en poder de clientes: <strong id="stockClients">0</strong></p></div></section>
+<section id="datos" class="panel">
+
+<div class="card">
+<h2>Datos del negocio</h2>
+<div class="field">
+<label>Nombre del negocio</label>
+<input id="businessName" placeholder="Agua Reparto">
 </div>
-<div class="foot">Agua Reparto · Datos compartidos</div>
+<button class="btn" onclick="saveSettings()">Guardar nombre</button>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<div class="card">
+<h2>Medios de pago</h2>
+<p class="muted">Cargá tus códigos QR de cobro.</p>
+
+<div class="field">
+<label>QR de Mercado Pago</label>
+<input id="mercadoPagoQR" type="file" accept="image/*">
+</div>
+
+<div class="field">
+<label>QR de Cuenta DNI</label>
+<input id="cuentaDNIQR" type="file" accept="image/*">
+</div>
+
+<button class="btn" onclick="savePaymentQRs()">Guardar códigos QR</button>
+
+<div id="paymentQRDisplay" style="margin-top:15px"></div>
+</div>
+
+<div class="card">
+<h2>Copia de seguridad</h2>
+<p class="muted">Descargá un archivo para conservar tus clientes, movimientos, gastos y configuración. Guardalo en un lugar seguro.</p>
+<div class="actions">
+<button class="btn" onclick="backup()">Descargar copia de seguridad</button>
+<label class="btn secondary" style="display:inline-flex;align-items:center;cursor:pointer">Restaurar copia<input id="restoreFile" type="file" accept="application/json,.json" hidden></label>
+</div>
+<p class="notice" style="margin-top:13px">Importante: los datos se guardan en este navegador y dispositivo. Hacé copias de seguridad periódicas.</p>
+</div>
+
+<div class="card">
+<h2>Privacidad y almacenamiento</h2>
+<p>Esta versión no usa Supabase, no tiene cuentas ni envía tus registros a un servidor. Los datos quedan guardados localmente mediante IndexedDB.</p>
+<button class="btn danger" onclick="clearAll()">Borrar todos los datos</button>
+</div>
+
+</section><footer>Agua Reparto · Versión de pruebas local</footer></div>
 <script>
-(()=>{
-const SUPABASE_URL='https://bvydyqoioiplihdqddbg.supabase.co';
-const SUPABASE_KEY='sb_publishable_R4nSoP6KAjvEg5cbwng2YQ_rDPGeodz';
-const BUSINESS_ID='11111111-1111-4111-8111-111111111111';
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let user=null,role=null,clients=[],movements=[],members=[],requests=[];
+'use strict';
+const DB_NAME='agua_reparto_local_v1', DB_VERSION=1;
+let db;
 const $=id=>document.getElementById(id);
-const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:2}).format(Number(n||0));
+const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:2}).format(Number(n)||0);
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const monthNow=()=>today().slice(0,7);
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const d=req.result;for(const [name,key] of [['clients','id'],['movements','id'],['expenses','id'],['settings','key']])if(!d.objectStoreNames.contains(name))d.createObjectStore(name,{keyPath:key});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function all(store){return new Promise((res,rej)=>{const r=db.transaction(store).objectStore(store).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error);});}
+function put(store,obj){return new Promise((res,rej)=>{const tx=db.transaction(store,'readwrite');tx.objectStore(store).put(obj);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}
+function del(store,id){return new Promise((res,rej)=>{const tx=db.transaction(store,'readwrite');tx.objectStore(store).delete(id);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}
+function replaceAll(store,items){return new Promise((res,rej)=>{const tx=db.transaction(store,'readwrite'),s=tx.objectStore(store);s.clear();items.forEach(x=>s.put(x));tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}
+let clients=[],movements=[],expenses=[],settings={businessName:'Agua Reparto',stockInitial:0,stockAdjust:0};
+const uid=()=>crypto.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random().toString(16).slice(2)}`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const today=()=>new Date().toISOString().slice(0,10);
-$('movDate').value=today();
-function message(id,text,isErr=false){$(id).textContent=text;$(id).classList.remove('hidden');$(id).classList.toggle('error',isErr);}
-function setStatus(t,e=false){message('status',t,e);}
-function showAuth(){ $('auth').classList.remove('hidden');$('pending').classList.add('hidden');$('app').classList.add('hidden');$('logoutBtn').classList.add('hidden');role=null;}
-function showPending(){ $('auth').classList.add('hidden');$('pending').classList.remove('hidden');$('app').classList.add('hidden');$('logoutBtn').classList.add('hidden');}
-function showApp(){ $('auth').classList.add('hidden');$('pending').classList.add('hidden');$('app').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('usersTabBtn').classList.toggle('hidden',role!=='owner');}
-async function signOut(){await sb.auth.signOut();user=null;role=null;showAuth();}
-$('logoutBtn').onclick=signOut;$('pendingLogout').onclick=signOut;
-$('loginBtn').onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)message('authStatus',error.message,true);};
-$('signupBtn').onclick=async()=>{const email=$('email').value.trim(),password=$('password').value;if(!email||!password){message('authStatus','Ingresá correo y contraseña.',true);return;}const {data,error}=await sb.auth.signUp({email,password});if(error){message('authStatus',error.message,true);return;}if(data.user){const {error:re}=await sb.from('access_requests').insert({business_id:BUSINESS_ID,user_id:data.user.id,email});if(re){message('authStatus','Cuenta creada, pero no se pudo enviar la solicitud: '+re.message,true);}else message('authStatus','Cuenta creada. Solicitud enviada al propietario. Si se requiere confirmar el correo, revisá tu bandeja.');}};
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tabcontent').forEach(x=>x.classList.add('hidden'));b.classList.add('active');$(b.dataset.tab).classList.remove('hidden');});
-function updateMovementFields(){
- const tipo=$('movType').value,cobro=tipo==='pago',entrega=tipo==='entrega';
- $('qtyField').classList.toggle('hidden',cobro);
- $('totalField').classList.toggle('hidden',!entrega);
- $('amountField').classList.toggle('hidden',!cobro);
- $('qtyField').querySelector('label').textContent=tipo==='devolucion'?'Bidones devueltos':'Bidones entregados';
- $('totalField').querySelector('label').textContent='Total de la entrega';
+function clientName(id){return clients.find(c=>c.id===id)?.name||'Cliente eliminado';}
+function totals(cId){const ms=movements.filter(m=>m.clientId===cId);return {sales:ms.filter(m=>m.type==='entrega').reduce((a,m)=>a+m.amount,0),paid:ms.filter(m=>m.type==='pago').reduce((a,m)=>a+m.amount,0),qty:ms.filter(m=>m.type==='entrega').reduce((a,m)=>a+m.qty,0)-ms.filter(m=>m.type==='devolucion').reduce((a,m)=>a+m.qty,0),debt:ms.filter(m=>m.type==='entrega').reduce((a,m)=>a+m.amount,0)-ms.filter(m=>m.type==='pago').reduce((a,m)=>a+m.amount,0)};}
+function showTab(id){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));render();}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function refreshSelects(){const opts=clients.slice().sort((a,b)=>a.name.localeCompare(b.name,'es')).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');$('mClient').innerHTML=opts||'<option value="">Primero agregá un cliente</option>';$('statementClient').innerHTML=opts||'<option value="">Sin clientes</option>';$('fClient').innerHTML='<option value="">Todos</option>'+opts;}
+function renderClients(){const q=$('clientSearch').value.toLowerCase();const list=clients.filter(c=>[c.name,c.phone,c.address].join(' ').toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'es'));$('clientList').innerHTML=list.length?list.map(c=>{const t=totals(c.id);return `<div class="rowitem"><div class="rowhead"><div><strong>${esc(c.name)}</strong><span class="muted">${esc(c.phone||'Sin teléfono')} · ${esc(c.address||'Sin dirección')}</span><div class="muted" style="font-size:12px">Precio: ${money(c.price)} · Bidones: ${t.qty} · ${esc(c.days||'')}</div></div><div class="right"><div class="money ${t.debt>0?'negative':'positive'}">${money(t.debt)}</div><span class="muted" style="font-size:11px">Saldo</span></div></div><div class="actions" style="margin-top:8px"><button class="btn secondary small" onclick="editClient('${c.id}')">Editar</button><button class="btn secondary small" onclick="openStatement('${c.id}')">Estado de cuenta</button><button class="btn secondary small" onclick="shareStatement('${c.id}')">WhatsApp</button><button class="btn danger small" onclick="deleteClient('${c.id}')">Eliminar</button></div></div>`}).join(''):'<div class="empty">Todavía no hay clientes.</div>';}
+function renderStatement(){const id=$('statementClient').value;if(!id){$('statement').innerHTML='<div class="empty">Elegí un cliente.</div>';return;}const t=totals(id),ms=movements.filter(m=>m.clientId===id).sort((a,b)=>b.date.localeCompare(a.date));$('statement').innerHTML=`<div class="stats"><div class="stat"><small>Ventas</small><strong>${money(t.sales)}</strong></div><div class="stat"><small>Cobros</small><strong>${money(t.paid)}</strong></div><div class="stat"><small>Saldo</small><strong class="${t.debt>0?'negative':'positive'}">${money(t.debt)}</strong></div><div class="stat"><small>Bidones</small><strong>${t.qty}</strong></div></div><div class="actions"><button class="btn secondary small" onclick="shareStatement('${id}')">Compartir por WhatsApp</button></div><div style="margin-top:10px">${ms.slice(0,10).map(m=>`<div class="rowitem"><div class="rowhead"><div><strong>${typeLabel(m.type)} ${m.type==='pago'?'':`· ${m.qty} bidón(es)`}</strong><span class="muted">${m.date} · ${esc(m.note||'')}</span></div><b>${money(m.amount)}</b></div></div>`).join('')||'<div class="empty">Sin movimientos.</div>'}</div>`;}
+function typeLabel(t){return t==='entrega'?'Entrega':t==='devolucion'?'Devolución':'Cobro';}
+function renderHome(){
+ const picker=$('homeDate');
+ const d=picker?.value||today();
+ const ms=movements.filter(m=>m.date===d);
+ const ex=expenses.filter(e=>e.date===d);
+ const sum=(a,k)=>a.reduce((s,x)=>s+(Number(x[k])||0),0);
+
+ if($('todayLabel'))$('todayLabel').textContent=d;
+
+ $('sEntregas').textContent=sum(ms.filter(m=>m.type==='entrega'),'qty');
+ $('sDevoluciones').textContent=sum(ms.filter(m=>m.type==='devolucion'),'qty');
+
+ const sales=sum(ms.filter(m=>m.type==='entrega'),'amount');
+ const paid=sum(ms.filter(m=>m.type==='pago'),'amount');
+ const cost=sum(ex,'amount');
+
+ $('sVendido').textContent=money(sales);
+ $('sCobrado').textContent=money(paid);
+ $('sGastos').textContent=money(cost);
+ $('sResultado').textContent=money(sales-cost);
+
+ $('sDeuda').textContent=money(clients.reduce((s,c)=>s+totals(c.id).debt,0));
+ $('sBidones').textContent=clients.reduce((s,c)=>s+totals(c.id).qty,0);
+
+ const debtors=clients.map(c=>({c,t:totals(c.id)}))
+  .filter(x=>x.t.debt>0)
+  .sort((a,b)=>b.t.debt-a.t.debt)
+  .slice(0,6);
+
+ $('topDebtors').innerHTML=debtors.length
+  ?debtors.map(x=>`<div class="rowitem rowhead"><strong>${esc(x.c.name)}</strong><b class="negative">${money(x.t.debt)}</b></div>`).join('')
+  :'<div class="empty">No hay saldos pendientes.</div>';
 }
-$('movType').onchange=updateMovementFields;
-$('clientSearch').oninput=renderClients;
-async function load(){
- setStatus('Cargando datos…');
- let [c,m,mem,req]=await Promise.all([
- sb.from('clients').select('*').eq('business_id',BUSINESS_ID).order('nombre'),
- sb.from('movements').select('*').eq('business_id',BUSINESS_ID).order('fecha',{ascending:false}).order('created_at',{ascending:false}),
- sb.from('business_members').select('*').eq('business_id',BUSINESS_ID),
- role==='owner'?sb.from('access_requests').select('*').eq('business_id',BUSINESS_ID).order('created_at'):Promise.resolve({data:[],error:null})
- ]);
- if(c.error||m.error||mem.error){setStatus('Error cargando datos: '+(c.error?.message||m.error?.message||mem.error?.message),true);return;}
- clients=c.data||[];movements=m.data||[];members=mem.data||[];requests=req.data||[];
- if(req.error)setStatus('No se pudieron cargar las solicitudes: '+req.error.message,true);else setStatus(role==='owner'?'Datos sincronizados · Acceso de propietario.':'Datos sincronizados.');
- renderClients();renderSummary();renderSelects();renderHistory();if(role==='owner')renderAdmin();
+ function renderHistory(){
+ let arr=movements.slice();
+ const c=$('fClient').value;
+ const t=$('fType').value;
+ const from=$('fFrom').value;
+ const to=$('fTo').value;
+
+ if(c)arr=arr.filter(m=>m.clientId===c);
+ if(t)arr=arr.filter(m=>m.type===t);
+ if(from)arr=arr.filter(m=>m.date>=from);
+ if(to)arr=arr.filter(m=>m.date<=to);
+
+ arr.sort((a,b)=>b.date.localeCompare(a.date));
+
+ $('historyList').innerHTML=arr.length
+  ?arr.map(m=>`<div class="rowitem"><div class="rowhead"><div><strong>${esc(clientName(m.clientId))} · ${typeLabel(m.type)}</strong><span class="muted">${m.date} · ${m.type==='pago'?'':`${m.qty} bidón(es) · `}${esc(m.note||'')}</span></div><div class="right"><b>${money(m.amount)}</b><div style="margin-top:5px"><button class="btn danger small" onclick="deleteMovement('${m.id}')">Eliminar</button></div></div></div></div>`).join('')
+  :'<div class="empty">No hay movimientos para esos filtros.</div>';
 }
-function clientMovs(cid){return movements.filter(x=>String(x.cid)===String(cid));}
-function balance(cid){return clientMovs(cid).reduce((sum,m)=>sum+(m.tipo==='entrega'?Number(m.total||0):(['cobro','pago'].includes(m.tipo)?-Number(m.monto||0):0)),0);}
-function bottleCounts(cid){
- const ms=clientMovs(cid);
- const entregados=ms.filter(m=>m.tipo==='entrega').reduce((s,m)=>s+Number(m.cantidad||0),0);
- const devueltos=ms.filter(m=>m.tipo==='devolucion').reduce((s,m)=>s+Number(m.cantidad||0),0);
- return {entregados,devueltos,pendientes:entregados-devueltos};
+function renderExpenses(){const arr=expenses.slice().sort((a,b)=>b.date.localeCompare(a.date));$('expenseList').innerHTML=arr.length?arr.map(e=>`<div class="rowitem"><div class="rowhead"><div><strong>${esc(e.description)}</strong><span class="muted">${e.date} · ${esc(e.category)}</span></div><div class="right"><b>${money(e.amount)}</b><div><button class="btn danger small" style="margin-top:5px" onclick="deleteExpense('${e.id}')">Eliminar</button></div></div></div></div>`).join(''):'<div class="empty">Todavía no hay gastos.</div>';}
+function renderReport(){const month=$('reportMonth').value||monthNow(),ms=movements.filter(m=>m.date.startsWith(month)),ex=expenses.filter(e=>e.date.startsWith(month));const sum=(a,k)=>a.reduce((s,x)=>s+(Number(x[k])||0),0);const sales=sum(ms.filter(m=>m.type==='entrega'),'amount'),paid=sum(ms.filter(m=>m.type==='pago'),'amount'),cost=sum(ex,'amount');$('rQty').textContent=sum(ms.filter(m=>m.type==='entrega'),'qty');$('rSales').textContent=money(sales);$('rPayments').textContent=money(paid);$('rExpenses').textContent=money(cost);$('rNet').textContent=money(sales-cost);const filled=Number(settings.stockInitial||0)+Number(settings.stockAdjust||0)-movements.filter(m=>m.type==='entrega').reduce((s,m)=>s+m.qty,0)+movements.filter(m=>m.type==='devolucion').reduce((s,m)=>s+m.qty,0);$('stockNow').textContent=filled;$('stockClients').textContent=clients.reduce((s,c)=>s+totals(c.id).qty,0);$('stockInitial').value=settings.stockInitial||0;}
+function renderPaymentQRs(){
+ const box=$('paymentQRDisplay');
+ if(!box)return;
+
+ box.innerHTML='';
+
+ if(settings.mercadoPagoQR){
+  box.innerHTML+=`
+   <div class="card">
+    <h3>Mercado Pago</h3>
+    <img src="${settings.mercadoPagoQR}" style="width:220px;max-width:100%;display:block;margin:10px auto">
+    <button class="btn danger small" onclick="deletePaymentQR('mercadoPagoQR')">Eliminar QR de Mercado Pago</button>
+   </div>`;
+ }
+
+ if(settings.cuentaDNIQR){
+  box.innerHTML+=`
+   <div class="card">
+    <h3>Cuenta DNI</h3>
+    <img src="${settings.cuentaDNIQR}" style="width:220px;max-width:100%;display:block;margin:10px auto">
+    <button class="btn danger small" onclick="deletePaymentQR('cuentaDNIQR')">Eliminar QR de Cuenta DNI</button>
+   </div>`;
+ }
 }
-function renderSummary(){
- const entregados=movements.filter(m=>m.tipo==='entrega').reduce((s,m)=>s+Number(m.cantidad||0),0);
- const devueltos=movements.filter(m=>m.tipo==='devolucion').reduce((s,m)=>s+Number(m.cantidad||0),0);
- const cobrados=movements.filter(m=>['cobro','pago'].includes(m.tipo)).reduce((s,m)=>s+Number(m.monto||0),0);
- const deuda=clients.reduce((s,c)=>s+balance(c.id),0);
- $('generalSummary').innerHTML=`
- <div class="summary-card">Bidones entregados<strong>${entregados}</strong></div>
- <div class="summary-card">Bidones devueltos<strong>${devueltos}</strong></div>
- <div class="summary-card">Bidones pendientes<strong>${entregados-devueltos}</strong></div>
- <div class="summary-card">Dinero cobrado<strong>${money(cobrados)}</strong></div>
- <div class="summary-card">Deuda pendiente<strong>${money(deuda)}</strong></div>`;
-}
-function renderClients(){
- const q=$('clientSearch').value.toLowerCase();
- const arr=clients.filter(c=>[c.nombre,c.telefono,c.direccion].join(' ').toLowerCase().includes(q));
- $('clientList').innerHTML=arr.length?arr.map(c=>{
-  const b=bottleCounts(c.id);
-  return `<div class="item"><div class="details"><strong>${esc(c.nombre)}</strong><div class="muted small">${esc(c.telefono||'—')} · ${esc(c.direccion||'—')}</div><div>Precio: ${money(c.precio)} · Saldo: <span class="balance">${money(balance(c.id))}</span></div><div class="small">Bidones: ${b.entregados} entregados · ${b.devueltos} devueltos · ${b.pendientes} pendientes</div></div><div class="actions"><button class="secondary" data-edit="${esc(c.id)}">Cambiar precio</button><button class="danger" data-borrar-historial="${esc(c.id)}">Borrar historial</button>${role==='owner'?`<button class="danger" data-delete="${esc(c.id)}">Eliminar</button>`:''}</div></div>`;
- }).join(''):'<div class="muted">No hay clientes.</div>';
- $('clientList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editPrice(b.dataset.edit));
- $('clientList').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteClient(b.dataset.delete));
- $('clientList').querySelectorAll('[data-borrar-historial]').forEach(b=>b.onclick=()=>deleteHistory(b.dataset.borrarHistorial));
-}
-async function addClient(){
- let nombre=$('newName').value.trim(),precio=$('newPrice').value;
- if(!nombre||precio===''||Number(precio)<0){alert('Ingresá un nombre y un precio válido.');return;}
- let {error}=await sb.from('clients').insert({business_id:BUSINESS_ID,nombre,telefono:$('newPhone').value.trim(),direccion:$('newAddress').value.trim(),precio:Number(precio)});
- if(error){alert('No se pudo agregar: '+error.message);return;}
- $('newName').value=$('newPhone').value=$('newAddress').value=$('newPrice').value='';
+
+ window.showPaymentQR=()=>{
+ const key=$('paymentMethod').value;
+ const monto=Number($('mAmount').value);
+
+ if(!settings[key]){
+  alert('No tenés cargado el QR de ese medio de pago. Cargalo en Datos y ajustes.');
+  return;
+ }
+
+ if(!Number.isFinite(monto)||monto<=0){
+  alert('Ingresá un importe válido antes de mostrar el QR.');
+  return;
+ }
+
+ const nombre=key==='mercadoPagoQR'?'Mercado Pago':'Cuenta DNI';
+
+ $('paymentQRPreview').innerHTML=`
+  <div class="card" style="text-align:center;margin-top:12px">
+   <h3>${nombre}</h3>
+   <p>Importe a cobrar: <strong>${money(monto)}</strong></p>
+   <img src="${settings[key]}" alt="QR de ${nombre}" style="width:100%;max-width:260px;height:auto;object-fit:contain">
+   <p class="muted">Escaneá este código para realizar el pago.</p>
+  </div>
+ `;
+
+ $('paymentQRPreview').classList.remove('hidden');
+};
+window.deletePaymentQR=async(key)=>{
+ if(key!=='mercadoPagoQR'&&key!=='cuentaDNIQR')return;
+
+ const nombre=key==='mercadoPagoQR'?'Mercado Pago':'Cuenta DNI';
+
+ if(!confirm('¿Querés eliminar el QR de '+nombre+'?'))return;
+
+ settings[key]='';
+ await put('settings',{key:'main',...settings});
  await load();
-}
-$('addClient').onclick=addClient;
-async function editPrice(id){
- let c=clients.find(x=>String(x.id)===String(id));if(!c)return;
- let v=prompt('Nuevo precio por bidón para '+c.nombre,c.precio);if(v===null)return;
- v=v.trim().replace(',','.');
- if(v===''||!Number.isFinite(Number(v))||Number(v)<0){alert('Ingresá un precio válido.');return;}
- let {error}=await sb.from('clients').update({precio:Number(v)}).eq('id',id).eq('business_id',BUSINESS_ID);
- if(error)alert('No se pudo cambiar el precio: '+error.message);else await load();
-}
-async function deleteClient(id){
- if(role!=='owner'){alert('Solo el propietario puede eliminar clientes.');return;}
- const c=clients.find(x=>String(x.id)===String(id));if(!c)return;
- if(clientMovs(id).length){alert('Este cliente tiene movimientos. Para proteger el historial, no se puede eliminar.');return;}
- if(!confirm('¿Eliminar a '+c.nombre+'? Esta acción no se puede deshacer.'))return;
- const {error}=await sb.from('clients').delete().eq('id',id).eq('business_id',BUSINESS_ID);
- if(error)alert('No se pudo eliminar: '+error.message);else await load();
-}
- async function deleteHistory(id){
- if(role!=='owner'){
-  alert('Solo el propietario puede borrar el historial.');
+
+ alert('QR de '+nombre+' eliminado correctamente.');
+};
+ 
+
+
+  function render(){refreshSelects();renderHome();renderClients();renderHistory();renderExpenses();renderStatement();renderReport();$('businessTitle').textContent=settings.businessName||'Agua Reparto';$('businessName').value=settings.businessName||'Agua Reparto';renderPaymentQRs();}
+$('clientForm').addEventListener('submit',async e=>{e.preventDefault();const c={id:uid(),name:$('cName').value.trim(),phone:$('cPhone').value.trim(),address:$('cAddress').value.trim(),price:Number($('cPrice').value)||0,days:$('cDays').value.trim(),note:$('cNote').value.trim(),createdAt:new Date().toISOString()};if(!c.name)return alert('Ingresá el nombre del cliente.');await put('clients',c);e.target.reset();$('cPrice').value=0;await load();showTab('clientes');});
+window.editClient=async id=>{const c=clients.find(x=>x.id===id);if(!c)return;const name=prompt('Nombre del cliente:',c.name);if(name===null)return;if(!name.trim())return alert('El nombre no puede quedar vacío.');const price=prompt('Precio por bidón:',c.price);if(price===null)return;const n=Number(price);if(!Number.isFinite(n)||n<0)return alert('Precio inválido.');const phone=prompt('Teléfono:',c.phone||'');if(phone===null)return;const address=prompt('Dirección:',c.address||'');if(address===null)return;const days=prompt('Días habituales:',c.days||'');if(days===null)return;const note=prompt('Nota:',c.note||'');if(note===null)return;Object.assign(c,{name:name.trim(),price:n,phone,address,days,note});await put('clients',c);await load();};
+window.deleteClient=async id=>{const c=clients.find(x=>x.id===id);if(!c)return;const has=movements.some(m=>m.clientId===id);if(has)return alert('Este cliente tiene movimientos. Conservá su historial; no se puede eliminar desde aquí.');if(confirm(`¿Eliminar al cliente ${c.name}?`)){await del('clients',id);await load();}};
+$('clientSearch').addEventListener('input',renderClients);
+function updateAutoPrice(){const c=clients.find(x=>x.id===$('mClient').value);$('autoPrice').textContent=$('mType').value==='entrega'&&c?`Precio actual: ${money(c.price)} por bidón. Total sugerido: ${money(c.price*(Number($('mQty').value)||0))}`:'';}
+$('mClient').addEventListener('change',updateAutoPrice);$('mQty').addEventListener('input',updateAutoPrice);
+$('movementForm').addEventListener('submit',async e=>{e.preventDefault();const type=$('mType').value,c=clients.find(x=>x.id===$('mClient').value),date=$('mDate').value;if(!c)return alert('Primero agregá un cliente.');let qty=0,amount=0;if(type==='entrega'){qty=Number($('mQty').value);if(!Number.isInteger(qty)||qty<=0)return alert('Ingresá una cantidad válida.');amount=Number($('mAmount').value||qty*c.price);if(!Number.isFinite(amount)||amount<=0)return alert('Ingresá un importe válido para la entrega.');}else if(type==='devolucion'){qty=Number($('mQty').value);if(!Number.isInteger(qty)||qty<=0)return alert('Ingresá una cantidad válida.');}else{amount=Number($('mAmount').value);if(!Number.isFinite(amount)||amount<=0)return alert('Ingresá un importe de cobro válido.');}const m={id:uid(),clientId:c.id,type,date,qty,amount,note:$('mNote').value.trim(),createdAt:new Date().toISOString()};await put('movements',m);e.target.reset();$('mDate').value=today();$('mQty').value=1;$('mType').value='entrega';$('qtyField').classList.remove('hidden');$('amountField').classList.remove('hidden');await load();showTab('movimientos');});
+$('mType').addEventListener('change',()=>{
+ const t=$('mType').value;
+ $('qtyField').classList.toggle('hidden',t==='pago');
+ $('amountField').classList.toggle('hidden',t==='devolucion');
+ $('paymentMethodField').classList.toggle('hidden',t!=='pago');
+ $('paymentQRActionField').classList.toggle('hidden',t!=='pago');
+ $('paymentQRPreview').classList.add('hidden');
+ $('paymentQRPreview').innerHTML='';
+ updateAutoPrice();
+});
+ $('mAmount').addEventListener('input',()=>{});$('statementClient').addEventListener('change',renderStatement);window.openStatement=id=>{showTab('movimientos');$('statementClient').value=id;renderStatement();};
+window.shareStatement=id=>{const c=clients.find(x=>x.id===id);if(!c)return;const t=totals(id);const msg=`Estado de cuenta - ${c.name}\nVentas: ${money(t.sales)}\nCobros: ${money(t.paid)}\nSaldo pendiente: ${money(t.debt)}\nBidones en su poder: ${t.qty}`;const phone=(c.phone||'').replace(/\D/g,'');window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,'_blank','noopener');};
+window.deleteMovement=async id=>{if(!confirm('¿Eliminar este movimiento? Esta acción modifica el saldo del cliente.'))return;await del('movements',id);await load();};
+['fClient','fType','fFrom','fTo'].forEach(id=>$(id).addEventListener('change',renderHistory));
+$('expenseForm').addEventListener('submit',async e=>{e.preventDefault();const amount=Number($('eAmount').value);if(!Number.isFinite(amount)||amount<=0)return alert('Ingresá un importe válido.');await put('expenses',{id:uid(),description:$('eDesc').value.trim(),category:$('eCategory').value,amount,date:$('eDate').value,createdAt:new Date().toISOString()});e.target.reset();$('eDate').value=today();await load();});
+window.deleteExpense=async id=>{if(confirm('¿Eliminar este gasto?')){await del('expenses',id);await load();}};
+$('reportMonth').addEventListener('change',renderReport);
+  if($('homeDate')){  $('homeDate').addEventListener('change',renderHome); }
+window.saveStock=async()=>{settings.stockInitial=Math.max(0,Number($('stockInitial').value)||0);await put('settings',{key:'main',...settings});await load();};
+window.applyAdjustment=async()=>{const n=Number($('stockAdjust').value);if(!Number.isInteger(n)||n===0)return alert('Ingresá un ajuste entero distinto de cero.');settings.stockAdjust=Number(settings.stockAdjust||0)+n;await put('settings',{key:'main',...settings});$('stockAdjust').value='';await load();};
+window.saveSettings=async()=>{settings.businessName=$('businessName').value.trim()||'Agua Reparto';await put('settings',{key:'main',...settings});await load();};
+  window.savePaymentQRs=async()=>{
+ const mp=$('mercadoPagoQR').files[0];
+ const dni=$('cuentaDNIQR').files[0];
+
+ if(!mp&&!dni){
+  alert('Seleccioná al menos un código QR.');
   return;
  }
- const c=clients.find(x=>String(x.id)===String(id));
- if(!c)return;
- if(!clientMovs(id).length){
-  alert('Este cliente no tiene movimientos para borrar.');
+
+ if((mp&&mp.size>2*1024*1024)||(dni&&dni.size>2*1024*1024)){
+  alert('Cada imagen QR debe pesar menos de 2 MB.');
   return;
  }
- if(!confirm('¿Borrar todo el historial de '+c.nombre+'? Esta acción no se puede deshacer.'))return;
 
- const {error}=await sb.from('movements')
-  .delete()
-  .eq('cid',id)
-  .eq('business_id',BUSINESS_ID);
+ const readImage=file=>new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=()=>reject(reader.error);
+  reader.readAsDataURL(file);
+ });
 
- if(error){
-  alert('No se pudo borrar el historial: '+error.message);
- }else{
-  alert('Historial borrado correctamente.');
+ try{
+  if(mp)settings.mercadoPagoQR=await readImage(mp);
+  if(dni)settings.cuentaDNIQR=await readImage(dni);
+
+  await put('settings',{key:'main',...settings});
   await load();
+
+  alert('¡Códigos QR guardados correctamente!');
+ }catch(error){
+  alert('No se pudieron guardar los códigos QR.');
  }
-}
-function renderSelects(){
- const opts=clients.map(c=>`<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join('');
- $('movClient').innerHTML=opts||'<option value="">Agregá clientes primero</option>';
- $('histFilter').innerHTML='<option value="">Todos los clientes</option>'+opts;
-}
-$('movClient').onchange=()=>{
- const c=clients.find(x=>String(x.id)===$('movClient').value);
- if(c&&$('movType').value==='entrega')$('movTotal').value=(Number(c.precio)*Number($('movQty').value||1)).toFixed(2);
 };
-$('movQty').oninput=$('movClient').onchange;
-$('saveMov').onclick=async()=>{
- const cid=$('movClient').value,tipo=$('movType').value,fecha=$('movDate').value;
- if(!cid||!fecha){alert('Elegí cliente y fecha.');return;}
- let record={id:crypto.randomUUID(),business_id:BUSINESS_ID,cid,tipo,fecha,nota:$('movNote').value.trim()};
- if(tipo==='entrega'){
-  let cantidad=Number($('movQty').value),total=Number($('movTotal').value);
-  if(!Number.isInteger(cantidad)||cantidad<=0||!Number.isFinite(total)||total<0){alert('Revisá cantidad y total.');return;}
-  record.cantidad=cantidad;record.total=total;record.monto=0;
- }else if(tipo==='devolucion'){
-  let cantidad=Number($('movQty').value);
-  if(!Number.isInteger(cantidad)||cantidad<=0){alert('Ingresá una cantidad válida de bidones devueltos.');return;}
-  record.cantidad=cantidad;record.total=0;record.monto=0;
- }else{
-  let monto=Number($('movAmount').value);
-  if(!Number.isFinite(monto)||monto<=0){alert('Ingresá un importe de cobro válido.');return;}
-  record.cantidad=0;record.total=0;record.monto=monto;
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+window.backup=()=>download(`agua-reparto-copia-${today()}.json`,JSON.stringify({format:'agua-reparto-backup-v1',exportedAt:new Date().toISOString(),clients,movements,expenses,settings},null,2),'application/json');
+$('restoreFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(data.format!=='agua-reparto-backup-v1'||!Array.isArray(data.clients)||!Array.isArray(data.movements)||!Array.isArray(data.expenses))throw Error('Formato incorrecto');if(!confirm('La restauración reemplazará todos los datos actuales. ¿Continuar?'))return;await replaceAll('clients',data.clients);await replaceAll('movements',data.movements);await replaceAll('expenses',data.expenses);settings={businessName:'Agua Reparto',stockInitial:0,stockAdjust:0,...(data.settings||{})};await put('settings',{key:'main',...settings});await load();alert('Copia restaurada correctamente.');}catch(err){alert('No se pudo restaurar la copia: '+err.message);}finally{e.target.value='';}});
+window.clearAll=async()=>{if(!confirm('¿Seguro que querés borrar TODOS los clientes, movimientos, gastos y ajustes?'))return;if(!confirm('Esta acción no se puede deshacer. ¿Borrar definitivamente?'))return;await Promise.all(['clients','movements','expenses'].map(s=>replaceAll(s,[])));settings={businessName:'Agua Reparto',stockInitial:0,stockAdjust:0};await put('settings',{key:'main',...settings});await load();showTab('inicio');};
+window.exportCSV=()=>{const rows=[['Fecha','Cliente','Tipo','Cantidad','Importe','Nota'],...movements.map(m=>[m.date,clientName(m.clientId),typeLabel(m.type),m.qty||0,m.amount||0,m.note||''])];download(`movimientos-${today()}.csv`,'\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n'),'text/csv;charset=utf-8');};
+window.exportReportCSV=()=>{const month=$('reportMonth').value||monthNow(),ms=movements.filter(m=>m.date.startsWith(month)),ex=expenses.filter(e=>e.date.startsWith(month));const sum=(a,k)=>a.reduce((s,x)=>s+(Number(x[k])||0),0);const rows=[['Informe mensual',month],['Bidones entregados',sum(ms.filter(m=>m.type==='entrega'),'qty')],['Ventas',sum(ms.filter(m=>m.type==='entrega'),'amount')],['Cobros',sum(ms.filter(m=>m.type==='pago'),'amount')],['Gastos',sum(ex,'amount')],['Resultado ventas menos gastos',sum(ms.filter(m=>m.type==='entrega'),'amount')-sum(ex,'amount')]];download(`informe-${month}.csv`,'\ufeff'+rows.map(r=>r.join(';')).join('\n'),'text/csv;charset=utf-8');};
+async function load(){
+ if(!db){
+  console.error('La base de datos todavía no está abierta.');
+  return;
  }
- const {error}=await sb.from('movements').insert(record);
- if(error){alert('No se pudo guardar: '+error.message);return;}
- $('movNote').value='';$('movQty').value='1';$('movTotal').value='';$('movAmount').value='';
- await load();alert('Movimiento guardado.');
-};
-function movementLabel(tipo){return ({entrega:'Entrega',devolucion:'Devolución',cobro:'Cobro',pago:'Cobro'})[tipo]||tipo;}
-function renderHistory(){
- const filter=$('histFilter').value,from=$('histFrom').value,to=$('histTo').value;
- let arr=movements.filter(m=>(!filter||String(m.cid)===String(filter))&&(!from||m.fecha>=from)&&(!to||m.fecha<=to));
- $('historyList').innerHTML=arr.length?`<div class="scroll"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Tipo</th><th>Cant.</th><th>Importe</th><th>Nota</th></tr></thead><tbody>${arr.map(m=>{let c=clients.find(x=>String(x.id)===String(m.cid));let importe=m.tipo==='entrega'?money(m.total):(['cobro','pago'].includes(m.tipo)?money(m.monto):'—');return `<tr><td>${esc(m.fecha||'')}</td><td>${esc(c?.nombre||'Cliente eliminado')}</td><td>${esc(movementLabel(m.tipo))}</td><td>${esc(m.cantidad||0)}</td><td>${importe}</td><td>${esc(m.nota||'')}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="muted">No hay movimientos para este filtro.</div>';
+
+ clients=await all('clients');
+ movements=await all('movements');
+ expenses=await all('expenses');
+
+ const s=await all('settings');
+ const main=s.find(x=>x.key==='main');
+
+ if(main)settings={...settings,...main};
+
+ render();
 }
-$('histFilter').onchange=$('histFrom').onchange=$('histTo').onchange=renderHistory;
-function renderAdmin(){
- $('requestList').innerHTML=requests.length?requests.map(r=>`<div class="item"><div class="details"><strong>${esc(r.email)}</strong><div class="muted small">${esc(r.created_at||'')}</div></div><button class="success" data-approve="${esc(r.id)}">Aprobar</button></div>`).join(''):'<div class="muted">No hay solicitudes pendientes.</div>';
- $('requestList').querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>approve(b.dataset.approve));
- $('memberList').innerHTML=members.map(m=>`<div class="item"><div class="details"><strong>${esc(m.user_id)}</strong><div class="muted small">Rol: ${esc(m.role)}</div></div></div>`).join('')||'<div class="muted">No hay usuarios.</div>';
-}
-async function approve(id){
- if(role!=='owner'){alert('Solo el propietario.');return;}
- const r=requests.find(x=>String(x.id)===String(id));if(!r)return;
- const {error:ins}=await sb.from('business_members').insert({business_id:BUSINESS_ID,user_id:r.user_id,role:'member'});
- if(ins){alert('No se pudo aprobar (revisá las políticas RLS): '+ins.message);return;}
- const {error:del}=await sb.from('access_requests').delete().eq('id',id).eq('business_id',BUSINESS_ID);
- if(del){alert('Usuario aprobado, pero no se pudo quitar la solicitud: '+del.message);}
- await load();
-}
-$('histFilter').addEventListener('change',renderHistory);
-async function onAuth(u){
- user=u;if(!u){showAuth();return;}
- const {data,error}=await sb.from('business_members').select('role').eq('business_id',BUSINESS_ID).eq('user_id',u.id).maybeSingle();
- if(error){showAuth();message('authStatus','Error verificando acceso: '+error.message,true);return;}
- if(!data){
-  const {data:rq}=await sb.from('access_requests').select('id').eq('business_id',BUSINESS_ID).eq('user_id',u.id);
-  if(!rq?.length){await sb.from('access_requests').insert({business_id:BUSINESS_ID,user_id:u.id,email:u.email});}
-  showPending();return;
- }
- role=String(data.role||'').trim().toLowerCase();showApp();await load();
-}
-sb.auth.onAuthStateChange((event,session)=>{if(session?.user){setTimeout(()=>onAuth(session.user),0);}else showAuth();});
-sb.auth.getSession().then(({data})=>onAuth(data.session?.user||null));
-updateMovementFields();
-})();
-</script>
-</body>
-</html>
+ (async()=>{try{db=await openDB();$('mDate').value=today();$('eDate').value=today();$('reportMonth').value=monthNow();await load();}catch(err){alert('No se pudo iniciar el almacenamiento local. Probá con un navegador actualizado. '+err.message);}})();
+  if($('homeDate'))$('homeDate').value=today();
+</script></body></html>
