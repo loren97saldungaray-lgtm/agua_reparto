@@ -9,7 +9,7 @@
 <body>
 <header><div class="top"><div><h1 id="businessTitle">Agua Reparto</h1><small>Administración simple de tu reparto</small></div><span class="pill" style="background:#ffffff25;color:white">Modo local</span></div></header>
 <div class="wrap">
-<nav class="tabs" aria-label="Secciones"><button class="tab active" data-tab="inicio">Resumen</button><button class="tab" data-tab="clientes">Clientes</button><button class="tab" data-tab="movimientos">Entregas y cobros</button><button class="tab" data-tab="historial">Historial</button><button class="tab" data-tab="gastos">Gastos</button><button class="tab" data-tab="informes">Informes</button><button class="tab" data-tab="datos">Datos y ajustes</button><button class="tab" data-tab="pedidos">Pedidos online</button></nav>
+<nav class="tabs" aria-label="Secciones"><button class="tab active" data-tab="inicio">Resumen</button><button class="tab" data-tab="clientes">Clientes</button><button class="tab" data-tab="movimientos">Entregas y cobros</button><button class="tab" data-tab="historial">Historial</button><button class="tab" data-tab="gastos">Gastos</button><button class="tab" data-tab="informes">Informes</button><button class="tab" data-tab="datos">Datos y ajustes</button><button class="tab" data-tab="pedidos">Pedidos online</button> <button class="tab" data-tab="catalogo">Administrar catálogo</button> </nav>
  <section id="inicio" class="panel active"><div class="sectiontitle"><h2>Resumen de hoy</h2><span id="todayLabel" class="muted"></span></div><div class="stats"><div class="stat"><small>Entregas de hoy</small><strong id="sEntregas">0</strong></div><div class="stat"><small>Bidones devueltos</small><strong id="sDevoluciones">0</strong></div><div class="stat"><small>Importe vendido</small><strong id="sVendido">$0</strong></div><div class="stat"><small>Dinero cobrado</small><strong id="sCobrado">$0</strong></div></div><div class="stats"><div class="stat"><small>Deuda total de clientes</small><strong id="sDeuda">$0</strong></div><div class="stat"><small>Bidones en clientes</small><strong id="sBidones">0</strong></div><div class="stat"><small>Gastos de hoy</small><strong id="sGastos">$0</strong></div><div class="stat"><small>Resultado del día*</small><strong id="sResultado">$0</strong></div></div><div class="notice">*Resultado estimado: ventas registradas menos gastos del día. Los cobros son dinero recibido, no ventas nuevas.</div><div class="card" style="margin-top:13px"><div class="sectiontitle"><h2>Clientes con saldo pendiente</h2><button class="btn secondary small" onclick="showTab('clientes')">Ver clientes</button></div><div id="topDebtors"></div></div></section>
 <section id="clientes" class="panel"><div class="two"><div class="card"><h2>Agregar cliente</h2><form id="clientForm"><div class="field"><label>Nombre *</label><input id="cName" required maxlength="80" placeholder="Nombre del cliente"></div><div class="grid"><div class="field"><label>Teléfono</label><input id="cPhone" inputmode="tel" placeholder="Teléfono"></div><div class="field"><label>Precio por bidón ($)</label><input id="cPrice" type="number" min="0" step="0.01" value="0"></div></div><div class="field"><label>Dirección</label><input id="cAddress" placeholder="Dirección"></div><div class="grid"><div class="field"><label>Días habituales</label><input id="cDays" placeholder="Ej. lunes y jueves"></div><div class="field"><label>Nota</label><input id="cNote" placeholder="Indicaciones"></div></div><button class="btn" type="submit">Guardar cliente</button></form></div><div class="card"><h2>Buscar clientes</h2><div class="field"><input id="clientSearch" placeholder="Buscar por nombre, teléfono o dirección..."></div><div id="clientList"></div></div></div></section>
 <section id="movimientos" class="panel"><div class="two"><div class="card"><h2>Registrar movimiento</h2><form id="movementForm"><div class="field"><label>Cliente *</label><select id="mClient" required></select></div><div class="field"><label>Tipo de movimiento</label><select id="mType"><option value="entrega">Entrega de bidones</option><option value="devolucion">Devolución de bidones</option><option value="pago">Cobro / pago</option></select></div><div class="grid"><div class="field" id="qtyField"><label>Cantidad de bidones</label><input id="mQty" type="number" min="1" step="1" value="1"></div><div class="field" id="amountField"><label>Importe ($)</label><input id="mAmount" type="number" min="0.01" step="0.01" placeholder="0"></div></div><div class="field hidden" id="paymentMethodField">
@@ -110,7 +110,41 @@
 </div>
 </div>
 </section>
-<footer>Agua Reparto · Administración local y pedidos online</footer></div>
+
+<section id="catalogo" class="panel">
+  <div class="card">
+    <h2>Administrar catálogo</h2>
+    <p class="muted">Agregá productos y administrá sus precios.</p>
+
+    <form id="productForm">
+      <div class="field">
+        <label>Nombre del producto</label>
+        <input id="productName" required placeholder="Ej. Bidón de 20 litros">
+      </div>
+
+      <div class="field">
+        <label>Descripción o presentación</label>
+        <input id="productDescription" placeholder="Ej. Pack de 6 botellas">
+      </div>
+
+      <div class="field">
+        <label>Precio por unidad o pack ($)</label>
+        <input id="productPrice" type="number" min="0" step="0.01" required>
+      </div>
+
+      <button class="btn" type="submit">Guardar producto</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Productos cargados</h2>
+    <div id="adminProductList">
+      <p class="muted">Todavía no se cargaron productos.</p>
+    </div>
+  </div>
+</section>
+
+<footer>Agua Reparto · Administración local y pedidos online</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
@@ -558,4 +592,70 @@ async function load(){
 }
  (async()=>{try{db=await openDB();$('mDate').value=today();$('eDate').value=today();$('reportMonth').value=monthNow();await load();}catch(err){alert('No se pudo iniciar el almacenamiento local. Probá con un navegador actualizado. '+err.message);}})();
   if($('homeDate'))$('homeDate').value=today();
+ // ===== ADMINISTRAR CATÁLOGO =====
+
+async function loadAdminProducts() {
+  const list = document.getElementById('adminProductList');
+
+  list.innerHTML = '<p class="muted">Cargando productos...</p>';
+
+  const { data, error } = await supabaseClient
+    .from('products')
+    .select('*')
+    .eq('business_id', BUSINESS_ID)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    list.textContent = 'Error al cargar productos: ' + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    list.innerHTML = '<p class="muted">Todavía no hay productos cargados.</p>';
+    return;
+  }
+
+  list.innerHTML = data.map(p => `
+    <div class="rowitem">
+      <strong>${esc(p.name)}</strong>
+      <p>${esc(p.description || '')}</p>
+      <p>Precio: ${money(p.price)}</p>
+      <p>Estado: ${p.active ? 'Activo' : 'Inactivo'}</p>
+    </div>
+  `).join('');
+}
+
+document.getElementById('productForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('productName').value.trim();
+  const description = document.getElementById('productDescription').value.trim();
+  const price = Number(document.getElementById('productPrice').value);
+
+  if (!name || !Number.isFinite(price) || price < 0) {
+    alert('Revisá el nombre y el precio.');
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from('products')
+    .insert([{
+      business_id: BUSINESS_ID,
+      name,
+      description,
+      price,
+      active: true
+    }]);
+
+  if (error) {
+    alert('Error al guardar: ' + error.message);
+    return;
+  }
+
+  alert('¡Producto guardado correctamente!');
+  this.reset();
+  await loadAdminProducts();
+});
+
+loadAdminProducts();
 </script></body></html>
