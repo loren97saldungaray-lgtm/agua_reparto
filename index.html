@@ -126,7 +126,16 @@ const supabaseClient = window.supabase.createClient(
 let onlineOrders = [];
 
 function escapeOrder(value) {
- function whatsappLink(phone) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+}
+
+function whatsappLink(phone) {
   let number = String(phone || '').replace(/\D/g, '');
 
   if (number.startsWith('0')) {
@@ -137,21 +146,11 @@ function escapeOrder(value) {
     number = '54' + number;
   }
 
-  if (number.startsWith('549')) {
-    // Ya tiene el formato internacional argentino.
-  } else if (number.startsWith('54')) {
+  if (number.startsWith('54') && !number.startsWith('549')) {
     number = '549' + number.slice(2);
   }
 
   return 'https://wa.me/' + number;
-}
-  return String(value ?? '').replace(/[&<>"']/g, c => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  }[c]));
 }
 
 function renderOnlineOrders() {
