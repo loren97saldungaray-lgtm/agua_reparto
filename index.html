@@ -126,6 +126,25 @@ const supabaseClient = window.supabase.createClient(
 let onlineOrders = [];
 
 function escapeOrder(value) {
+ function whatsappLink(phone) {
+  let number = String(phone || '').replace(/\D/g, '');
+
+  if (number.startsWith('0')) {
+    number = number.slice(1);
+  }
+
+  if (!number.startsWith('54')) {
+    number = '54' + number;
+  }
+
+  if (number.startsWith('549')) {
+    // Ya tiene el formato internacional argentino.
+  } else if (number.startsWith('54')) {
+    number = '549' + number.slice(2);
+  }
+
+  return 'https://wa.me/' + number;
+}
   return String(value ?? '').replace(/[&<>"']/g, c => ({
     '&': '&amp;',
     '<': '&lt;',
@@ -171,6 +190,9 @@ function renderOnlineOrders() {
           <div class="rowitem">
             <strong>${escapeOrder(o.customer_name)}</strong>
             <p>${escapeOrder(o.customer_phone)}</p>
+<a class="btn" href="${whatsappLink(o.customer_phone)}" target="_blank" rel="noopener noreferrer">
+  Abrir WhatsApp
+</a>
             <p>${escapeOrder(o.delivery_address)}</p>
             <p>${(o.items || []).map(i =>
               `${escapeOrder(i.name)} × ${Number(i.quantity) || 0}`
