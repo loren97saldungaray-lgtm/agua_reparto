@@ -197,6 +197,9 @@ function renderOnlineOrders() {
   Abrir WhatsApp
 </a>
             <p>${escapeOrder(o.delivery_address)}</p>
+<a class="btn" href="${mapsLink(o.delivery_address)}" target="_blank" rel="noopener noreferrer">
+  Ver ubicación en Google Maps
+</a>
             <p>${(o.items || []).map(i =>
               `${escapeOrder(i.name)} × ${Number(i.quantity) || 0}`
             ).join('<br>')}</p>
