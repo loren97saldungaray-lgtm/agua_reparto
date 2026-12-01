@@ -153,6 +153,10 @@ function whatsappLink(phone) {
   return 'https://wa.me/' + number;
 }
 
+ function mapsLink(address) {
+  return 'https://www.google.com/maps/search/?api=1&query=' +
+    encodeURIComponent(address || '');
+}
 function renderOnlineOrders() {
   const pending = onlineOrders.filter(
     o => (o.status || 'pendiente').toLowerCase() === 'pendiente'
