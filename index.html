@@ -176,12 +176,31 @@ function renderOnlineOrders() {
               `${escapeOrder(i.name)} × ${Number(i.quantity) || 0}`
             ).join('<br>')}</p>
             <strong>${money(o.total)}</strong>
-            <span class="pill">${escapeOrder(o.status || 'pendiente')}</span>
-          </div>
+<span class="pill">${escapeOrder(o.status || 'pendiente')}</span>
+
+${(o.status || 'pendiente').toLowerCase() === 'pendiente'
+  ? `<button class="btn" onclick="markOrderDelivered('${o.id}')">Marcar como entregado</button>`
+  : '<p class="muted">Pedido entregado ✓</p>'}
+</div>
         `).join('')
       : '<p class="empty">Todavía no hay pedidos.</p>';
 }
 
+ async function markOrderDelivered(orderId) {
+  const { error } = await supabaseClient
+    .from('online_orders')
+    .update({ status: 'entregado' })
+    .eq('id', orderId)
+    .eq('business_id', BUSINESS_ID);
+
+  if (error) {
+    alert('No se pudo actualizar el pedido: ' + error.message);
+    return;
+  }
+
+  await loadOnlineOrders();
+  alert('¡Pedido marcado como entregado!');
+}
 async function loadOnlineOrders() {
   const message = document.getElementById('ordersMessage');
   message.textContent = 'Cargando pedidos...';
