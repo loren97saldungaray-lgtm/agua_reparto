@@ -9,8 +9,8 @@
 <body>
 <header><div class="top"><div><h1 id="businessTitle">Agua Reparto</h1><small>Administración simple de tu reparto</small></div><span class="pill" style="background:#ffffff25;color:white">Modo local</span></div></header>
 <div class="wrap">
-<nav class="tabs" aria-label="Secciones"><button class="tab active" data-tab="inicio">Resumen</button><button class="tab" data-tab="clientes">Clientes</button><button class="tab" data-tab="movimientos">Entregas y cobros</button><button class="tab" data-tab="historial">Historial</button><button class="tab" data-tab="gastos">Gastos</button><button class="tab" data-tab="informes">Informes</button><button class="tab" data-tab="datos">Datos y ajustes</button></nav>
-<section id="inicio" class="panel active"><div class="sectiontitle"><h2>Resumen de hoy</h2><span id="todayLabel" class="muted"></span></div><div class="stats"><div class="stat"><small>Entregas de hoy</small><strong id="sEntregas">0</strong></div><div class="stat"><small>Bidones devueltos</small><strong id="sDevoluciones">0</strong></div><div class="stat"><small>Importe vendido</small><strong id="sVendido">$0</strong></div><div class="stat"><small>Dinero cobrado</small><strong id="sCobrado">$0</strong></div></div><div class="stats"><div class="stat"><small>Deuda total de clientes</small><strong id="sDeuda">$0</strong></div><div class="stat"><small>Bidones en clientes</small><strong id="sBidones">0</strong></div><div class="stat"><small>Gastos de hoy</small><strong id="sGastos">$0</strong></div><div class="stat"><small>Resultado del día*</small><strong id="sResultado">$0</strong></div></div><div class="notice">*Resultado estimado: ventas registradas menos gastos del día. Los cobros son dinero recibido, no ventas nuevas.</div><div class="card" style="margin-top:13px"><div class="sectiontitle"><h2>Clientes con saldo pendiente</h2><button class="btn secondary small" onclick="showTab('clientes')">Ver clientes</button></div><div id="topDebtors"></div></div></section>
+<nav class="tabs" aria-label="Secciones"><button class="tab active" data-tab="inicio">Resumen</button><button class="tab" data-tab="clientes">Clientes</button><button class="tab" data-tab="movimientos">Entregas y cobros</button><button class="tab" data-tab="historial">Historial</button><button class="tab" data-tab="gastos">Gastos</button><button class="tab" data-tab="informes">Informes</button><button class="tab" data-tab="datos">Datos y ajustes</button><button class="tab" data-tab="pedidos">Pedidos online</button></nav>
+ <section id="inicio" class="panel active"><div class="sectiontitle"><h2>Resumen de hoy</h2><span id="todayLabel" class="muted"></span></div><div class="stats"><div class="stat"><small>Entregas de hoy</small><strong id="sEntregas">0</strong></div><div class="stat"><small>Bidones devueltos</small><strong id="sDevoluciones">0</strong></div><div class="stat"><small>Importe vendido</small><strong id="sVendido">$0</strong></div><div class="stat"><small>Dinero cobrado</small><strong id="sCobrado">$0</strong></div></div><div class="stats"><div class="stat"><small>Deuda total de clientes</small><strong id="sDeuda">$0</strong></div><div class="stat"><small>Bidones en clientes</small><strong id="sBidones">0</strong></div><div class="stat"><small>Gastos de hoy</small><strong id="sGastos">$0</strong></div><div class="stat"><small>Resultado del día*</small><strong id="sResultado">$0</strong></div></div><div class="notice">*Resultado estimado: ventas registradas menos gastos del día. Los cobros son dinero recibido, no ventas nuevas.</div><div class="card" style="margin-top:13px"><div class="sectiontitle"><h2>Clientes con saldo pendiente</h2><button class="btn secondary small" onclick="showTab('clientes')">Ver clientes</button></div><div id="topDebtors"></div></div></section>
 <section id="clientes" class="panel"><div class="two"><div class="card"><h2>Agregar cliente</h2><form id="clientForm"><div class="field"><label>Nombre *</label><input id="cName" required maxlength="80" placeholder="Nombre del cliente"></div><div class="grid"><div class="field"><label>Teléfono</label><input id="cPhone" inputmode="tel" placeholder="Teléfono"></div><div class="field"><label>Precio por bidón ($)</label><input id="cPrice" type="number" min="0" step="0.01" value="0"></div></div><div class="field"><label>Dirección</label><input id="cAddress" placeholder="Dirección"></div><div class="grid"><div class="field"><label>Días habituales</label><input id="cDays" placeholder="Ej. lunes y jueves"></div><div class="field"><label>Nota</label><input id="cNote" placeholder="Indicaciones"></div></div><button class="btn" type="submit">Guardar cliente</button></form></div><div class="card"><h2>Buscar clientes</h2><div class="field"><input id="clientSearch" placeholder="Buscar por nombre, teléfono o dirección..."></div><div id="clientList"></div></div></div></section>
 <section id="movimientos" class="panel"><div class="two"><div class="card"><h2>Registrar movimiento</h2><form id="movementForm"><div class="field"><label>Cliente *</label><select id="mClient" required></select></div><div class="field"><label>Tipo de movimiento</label><select id="mType"><option value="entrega">Entrega de bidones</option><option value="devolucion">Devolución de bidones</option><option value="pago">Cobro / pago</option></select></div><div class="grid"><div class="field" id="qtyField"><label>Cantidad de bidones</label><input id="mQty" type="number" min="1" step="1" value="1"></div><div class="field" id="amountField"><label>Importe ($)</label><input id="mAmount" type="number" min="0.01" step="0.01" placeholder="0"></div></div><div class="field hidden" id="paymentMethodField">
  <label>Medio de pago</label>
@@ -79,9 +79,175 @@
 <button class="btn danger" onclick="clearAll()">Borrar todos los datos</button>
 </div>
 
-</section><footer>Agua Reparto · Versión de pruebas local</footer></div>
+</section>
+<section id="pedidos" class="panel">
+<div class="card">
+<h2>Pedidos online</h2>
+<p class="muted">Ingresá con tu cuenta de administrador para consultar los pedidos de tus clientes.</p>
+<div id="ordersLogin">
+<div class="field">
+<label>Correo electrónico</label>
+<input id="ordersEmail" type="email" placeholder="Tu correo">
+</div>
+<div class="field">
+<label>Contraseña</label>
+<input id="ordersPassword" type="password" placeholder="Tu contraseña">
+</div>
+<button class="btn" onclick="loginOrders()">Ingresar</button>
+<p id="ordersMessage"></p>
+</div>
+<div id="ordersPanel" class="hidden">
+<div class="stats">
+<div class="stat"><small>Pedidos recibidos</small><strong id="ordersCount">0</strong></div>
+<div class="stat"><small>Pedidos pendientes</small><strong id="ordersPending">0</strong></div>
+<div class="stat"><small>Unidades pendientes</small><strong id="ordersUnits">0</strong></div>
+</div>
+<button class="btn" onclick="loadOnlineOrders()">Actualizar pedidos</button>
+<button class="btn danger" onclick="logoutOrders()">Cerrar sesión</button>
+<div id="onlineOrdersList"></div>
+<h3>Unidades por producto</h3>
+<div id="ordersProductCounts"></div>
+</div>
+</div>
+</section>
+<footer>Agua Reparto · Administración local y pedidos online</footer></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
+ const SUPABASE_URL = 'https://bvydyqoioiplihdqddbg.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_R4nSoP6KAjvEg5cbwng2YQ_rDPGeodz';
+const BUSINESS_ID = '11111111-1111-4111-8111-111111111111';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let onlineOrders = [];
+
+function escapeOrder(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+}
+
+function renderOnlineOrders() {
+  const pending = onlineOrders.filter(
+    o => (o.status || 'pendiente').toLowerCase() === 'pendiente'
+  );
+
+  const units = pending.reduce((sum, o) =>
+    sum + (Array.isArray(o.items)
+      ? o.items.reduce((s, item) => s + (Number(item.quantity) || 0), 0)
+      : 0), 0
+  );
+
+  document.getElementById('ordersCount').textContent = onlineOrders.length;
+  document.getElementById('ordersPending').textContent = pending.length;
+  document.getElementById('ordersUnits').textContent = units;
+
+  const counts = {};
+  pending.forEach(o => {
+    (Array.isArray(o.items) ? o.items : []).forEach(item => {
+      const name = item.name || 'Producto';
+      counts[name] = (counts[name] || 0) + (Number(item.quantity) || 0);
+    });
+  });
+
+  document.getElementById('ordersProductCounts').innerHTML =
+    Object.keys(counts).length
+      ? Object.entries(counts).map(([name, qty]) =>
+          `<p>${escapeOrder(name)}: <strong>${qty} unidades</strong></p>`
+        ).join('')
+      : '<p>No hay unidades pendientes.</p>';
+
+  document.getElementById('onlineOrdersList').innerHTML =
+    onlineOrders.length
+      ? onlineOrders.map(o => `
+          <div class="rowitem">
+            <strong>${escapeOrder(o.customer_name)}</strong>
+            <p>${escapeOrder(o.customer_phone)}</p>
+            <p>${escapeOrder(o.delivery_address)}</p>
+            <p>${(o.items || []).map(i =>
+              `${escapeOrder(i.name)} × ${Number(i.quantity) || 0}`
+            ).join('<br>')}</p>
+            <strong>${money(o.total)}</strong>
+            <span class="pill">${escapeOrder(o.status || 'pendiente')}</span>
+          </div>
+        `).join('')
+      : '<p class="empty">Todavía no hay pedidos.</p>';
+}
+
+async function loadOnlineOrders() {
+  const message = document.getElementById('ordersMessage');
+  message.textContent = 'Cargando pedidos...';
+
+  const { data, error } = await supabaseClient
+    .from('online_orders')
+    .select('*')
+    .eq('business_id', BUSINESS_ID)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    message.textContent = 'Error al cargar pedidos: ' + error.message;
+    return;
+  }
+
+  onlineOrders = data || [];
+  renderOnlineOrders();
+  message.textContent = 'Pedidos actualizados correctamente.';
+}
+
+async function loginOrders() {
+  const email = document.getElementById('ordersEmail').value.trim();
+  const password = document.getElementById('ordersPassword').value;
+  const message = document.getElementById('ordersMessage');
+
+  if (!email || !password) {
+    message.textContent = 'Ingresá tu correo y contraseña.';
+    return;
+  }
+
+  message.textContent = 'Verificando acceso...';
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = 'No se pudo ingresar: ' + error.message;
+    return;
+  }
+
+  document.getElementById('ordersLogin').classList.add('hidden');
+  document.getElementById('ordersPanel').classList.remove('hidden');
+  document.getElementById('ordersPassword').value = '';
+
+  await loadOnlineOrders();
+}
+
+async function logoutOrders() {
+  await supabaseClient.auth.signOut();
+  onlineOrders = [];
+  document.getElementById('ordersLogin').classList.remove('hidden');
+  document.getElementById('ordersPanel').classList.add('hidden');
+  document.getElementById('ordersMessage').textContent = 'Sesión cerrada.';
+}
+
+(async function checkOrdersSession() {
+  const { data } = await supabaseClient.auth.getSession();
+
+  if (data.session) {
+    document.getElementById('ordersLogin').classList.add('hidden');
+    document.getElementById('ordersPanel').classList.remove('hidden');
+    await loadOnlineOrders();
+  }
+})();
 const DB_NAME='agua_reparto_local_v1', DB_VERSION=1;
 let db;
 const $=id=>document.getElementById(id);
