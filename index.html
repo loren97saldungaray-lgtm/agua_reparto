@@ -102,7 +102,7 @@
 <div class="stat"><small>Pedidos pendientes</small><strong id="ordersPending">0</strong></div>
 <div class="stat"><small>Unidades pendientes</small><strong id="ordersUnits">0</strong></div>
 </div>
-<button class="btn" onclick="loadOnlineOrders()">Actualizar pedidos</button>
+<button class="btn" onclick="loadOnlineOrders()">Actualizar pedidos</button> <button class="btn" onclick="openDeliveryRoute()">Ver ruta de reparto 🗺️</button>
 <button class="btn danger" onclick="logoutOrders()">Cerrar sesión</button>
 <div id="onlineOrdersList"></div>
 <h3>Unidades por producto</h3>
@@ -156,6 +156,39 @@ function whatsappLink(phone) {
  function mapsLink(address) {
   return 'https://www.google.com/maps/search/?api=1&query=' +
     encodeURIComponent(address || '');
+}
+ function openDeliveryRoute() {
+  const pending = onlineOrders.filter(
+    o => (o.status || 'pendiente').toLowerCase() === 'pendiente'
+  );
+
+  const addresses = pending
+    .map(o => o.delivery_address)
+    .filter(Boolean);
+
+  if (addresses.length === 0) {
+    alert('No hay pedidos pendientes con dirección.');
+    return;
+  }
+
+  const destination = encodeURIComponent(addresses[addresses.length - 1]);
+  const origin = encodeURIComponent(addresses[0]);
+
+  const waypoints = addresses
+    .slice(1, -1)
+    .map(address => encodeURIComponent(address))
+    .join('|');
+
+  let url = 'https://www.google.com/maps/dir/?api=1' +
+    '&origin=' + origin +
+    '&destination=' + destination +
+    '&travelmode=driving';
+
+  if (waypoints) {
+    url += '&waypoints=' + waypoints;
+  }
+
+  window.open(url, '_blank');
 }
 function renderOnlineOrders() {
   const pending = onlineOrders.filter(
