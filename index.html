@@ -431,7 +431,66 @@ function totals(cId){const ms=movements.filter(m=>m.clientId===cId);return {sale
 function showTab(id){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));render();}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 function refreshSelects(){const opts=clients.slice().sort((a,b)=>a.name.localeCompare(b.name,'es')).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');$('mClient').innerHTML=opts||'<option value="">Primero agregá un cliente</option>';$('statementClient').innerHTML=opts||'<option value="">Sin clientes</option>';$('fClient').innerHTML='<option value="">Todos</option>'+opts;}
-function renderClients(){const q=$('clientSearch').value.toLowerCase();const list=clients.filter(c=>[c.name,c.phone,c.address].join(' ').toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'es'));$('clientList').innerHTML=list.length?list.map(c=>{const t=totals(c.id);return `<div class="rowitem"><div class="rowhead"><div><strong>${esc(c.name)}</strong><span class="muted">${esc(c.phone||'Sin teléfono')} · ${esc(c.address||'Sin dirección')}</span><div class="muted" style="font-size:12px">Precio: ${money(c.price)} · Bidones: ${t.qty} · ${esc(c.days||'')}</div></div><div class="right"><div class="money ${t.debt>0?'negative':'positive'}">${money(t.debt)}</div><span class="muted" style="font-size:11px">Saldo</span></div></div><div class="actions" style="margin-top:8px"><button class="btn secondary small" onclick="editClient('${c.id}')">Editar</button><button class="btn secondary small" onclick="openStatement('${c.id}')">Estado de cuenta</button><button class="btn secondary small" onclick="shareStatement('${c.id}')">WhatsApp</button><button class="btn danger small" onclick="deleteClient('${c.id}')">Eliminar</button></div></div>`}).join(''):'<div class="empty">Todavía no hay clientes.</div>';}
+
+function renderClients(){
+  const q = $('clientSearch').value.toLowerCase();
+
+  // Clientes locales
+  const list = clients
+    .filter(c => [c.name,c.phone,c.address].join(' ').toLowerCase().includes(q))
+    .sort((a,b) => a.name.localeCompare(b.name,'es'));
+
+  const localHTML = list.map(c => {
+    const t = totals(c.id);
+
+    return `<div class="rowitem">
+      <div class="rowhead">
+        <div>
+          <strong>${esc(c.name)}</strong>
+          <span class="muted">${esc(c.phone||'Sin teléfono')} · ${esc(c.address||'Sin dirección')}</span>
+          <div class="muted" style="font-size:12px">
+            Precio: ${money(c.price)} · Bidones: ${t.qty} · ${esc(c.days||'')}
+          </div>
+        </div>
+        <div class="right">
+          <div class="money ${t.debt>0?'negative':'positive'}">${money(t.debt)}</div>
+          <span class="muted" style="font-size:11px">Saldo</span>
+        </div>
+      </div>
+      <div class="actions" style="margin-top:8px">
+        <button class="btn secondary small" onclick="editClient('${c.id}')">Editar</button>
+        <button class="btn secondary small" onclick="openStatement('${c.id}')">Estado de cuenta</button>
+        <button class="btn secondary small" onclick="shareStatement('${c.id}')">WhatsApp</button>
+        <button class="btn danger small" onclick="deleteClient('${c.id}')">Eliminar</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Clientes registrados desde la aplicación Clientes
+  const onlineList = onlineClients
+    .filter(c => [c.name,c.phone,c.address].join(' ').toLowerCase().includes(q))
+    .sort((a,b) => a.name.localeCompare(b.name,'es'));
+
+  const onlineHTML = onlineList.map(c => `
+    <div class="rowitem">
+      <div>
+        <strong>${esc(c.name)}</strong>
+        <span class="badge">Cliente online</span>
+        <span class="muted">${esc(c.phone||'Sin teléfono')} · ${esc(c.address||'Sin dirección')}</span>
+      </div>
+    </div>
+  `).join('');
+
+  $('clientList').innerHTML =
+    (localHTML || '') +
+    (onlineHTML ? `
+      <div style="margin-top:18px;margin-bottom:10px">
+        <strong>Clientes registrados desde la aplicación</strong>
+      </div>
+      ${onlineHTML}
+    ` : '') ||
+    '<div class="empty">Todavía no hay clientes.</div>';
+}
 function renderStatement(){const id=$('statementClient').value;if(!id){$('statement').innerHTML='<div class="empty">Elegí un cliente.</div>';return;}const t=totals(id),ms=movements.filter(m=>m.clientId===id).sort((a,b)=>b.date.localeCompare(a.date));$('statement').innerHTML=`<div class="stats"><div class="stat"><small>Ventas</small><strong>${money(t.sales)}</strong></div><div class="stat"><small>Cobros</small><strong>${money(t.paid)}</strong></div><div class="stat"><small>Saldo</small><strong class="${t.debt>0?'negative':'positive'}">${money(t.debt)}</strong></div><div class="stat"><small>Bidones</small><strong>${t.qty}</strong></div></div><div class="actions"><button class="btn secondary small" onclick="shareStatement('${id}')">Compartir por WhatsApp</button></div><div style="margin-top:10px">${ms.slice(0,10).map(m=>`<div class="rowitem"><div class="rowhead"><div><strong>${typeLabel(m.type)} ${m.type==='pago'?'':`· ${m.qty} bidón(es)`}</strong><span class="muted">${m.date} · ${esc(m.note||'')}</span></div><b>${money(m.amount)}</b></div></div>`).join('')||'<div class="empty">Sin movimientos.</div>'}</div>`;}
 function typeLabel(t){return t==='entrega'?'Entrega':t==='devolucion'?'Devolución':'Cobro';}
 function renderHome(){
