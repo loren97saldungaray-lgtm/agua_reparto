@@ -158,6 +158,24 @@ const supabaseClient = window.supabase.createClient(
 );
 
 let onlineOrders = [];
+ async function probarConexionClientes() {
+  const { data, error } = await supabaseClient
+    .from('clients')
+    .select('id,nombre,telefono,direccion,precio,user_id')
+    .eq('business_id', BUSINESS_ID);
+
+  if (error) {
+    alert('Error al consultar clientes: ' + error.message);
+    return;
+  }
+
+  alert(
+    '¡Conexión correcta!\n' +
+    'Clientes encontrados en Supabase: ' + data.length
+  );
+
+  console.log('Clientes de Supabase:', data);
+}
 
 function escapeOrder(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => ({
@@ -343,6 +361,7 @@ async function loginOrders() {
   document.getElementById('ordersPassword').value = '';
 
   await loadOnlineOrders();
+  await probarConexionClientes();
 }
 
 async function logoutOrders() {
