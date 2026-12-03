@@ -191,6 +191,7 @@ async function cargarClientesSupabase() {
 
   onlineClients = data.map(c => ({
     id: c.id,
+    user_id: c.user_id,
     name: c.nombre,
     phone: c.telefono,
     address: c.direccion,
@@ -201,6 +202,7 @@ async function cargarClientesSupabase() {
   }));
 
   renderClients();
+  renderOnlineOrders();
 }
  
 
@@ -305,7 +307,7 @@ function renderOnlineOrders() {
     onlineOrders.length
       ? onlineOrders.map(o => `
           <div class="rowitem">
-            <strong>${escapeOrder(o.customer_name)}</strong>
+            <strong>${escapeOrder(o.customer_name)}</strong> ${onlineClients.some(c => c.user_id && c.user_id === o.user_id)   ? '<span class="pill">Cliente registrado ✓</span>'   : '<span class="muted">Sin ficha vinculada</span>'}
             <p>${escapeOrder(o.customer_phone)}</p>
 <a class="btn" href="${whatsappLink(o.customer_phone)}" target="_blank" rel="noopener noreferrer">
   Abrir WhatsApp
