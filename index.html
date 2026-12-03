@@ -202,23 +202,9 @@ async function cargarClientesSupabase() {
 
   renderClients();
 }
-  const { data, error } = await supabaseClient
-    .from('clients')
-    .select('id,nombre,telefono,direccion,precio,user_id')
-    .eq('business_id', BUSINESS_ID);
+ 
 
-  if (error) {
-    alert('Error al consultar clientes: ' + error.message);
-    return;
-  }
-
-  alert(
-    '¡Conexión correcta!\n' +
-    'Clientes encontrados en Supabase: ' + data.length
-  );
-
-  console.log('Clientes de Supabase:', data);
-}
+ 
 
 function escapeOrder(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => ({
