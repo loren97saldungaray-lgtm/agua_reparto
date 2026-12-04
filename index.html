@@ -645,7 +645,7 @@ async function renderStatement(){
     // Consultar movimientos reales del cliente en Supabase
     const { data: ms, error } = await supabaseClient
       .from('movements')
-      .select('id,tipo,fecha,nota,cantidad,total,monto,created_at')
+      .select('id,tipo,fecha,nota,cantidad,total,monto,items,created_at')
       .eq('business_id', BUSINESS_ID)
       .eq('cid', onlineClient.id)
       .order('fecha', { ascending: false });
