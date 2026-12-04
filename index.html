@@ -9,9 +9,61 @@
 <body>
 <header><div class="top"><div><h1 id="businessTitle">Agua Reparto</h1><small>Administración simple de tu reparto</small></div><span class="pill" style="background:#ffffff25;color:white">Modo local</span></div></header>
 <div class="wrap">
-<nav class="tabs" aria-label="Secciones"><button class="tab active" data-tab="inicio">Resumen</button><button class="tab" data-tab="clientes">Clientes</button><button class="tab" data-tab="movimientos">Entregas y cobros</button><button class="tab" data-tab="historial">Historial</button><button class="tab" data-tab="gastos">Gastos</button><button class="tab" data-tab="informes">Informes</button><button class="tab" data-tab="datos">Datos y ajustes</button><button class="tab" data-tab="pedidos">Pedidos online</button> <button class="tab" data-tab="catalogo">Administrar catálogo</button> </nav>
- <section id="inicio" class="panel active"><div class="sectiontitle"><h2>Resumen de hoy</h2><span id="todayLabel" class="muted"></span></div><div class="stats"><div class="stat"><small>Entregas de hoy</small><strong id="sEntregas">0</strong></div><div class="stat"><small>Bidones devueltos</small><strong id="sDevoluciones">0</strong></div><div class="stat"><small>Importe vendido</small><strong id="sVendido">$0</strong></div><div class="stat"><small>Dinero cobrado</small><strong id="sCobrado">$0</strong></div></div><div class="stats"><div class="stat"><small>Deuda total de clientes</small><strong id="sDeuda">$0</strong></div><div class="stat"><small>Bidones en clientes</small><strong id="sBidones">0</strong></div><div class="stat"><small>Gastos de hoy</small><strong id="sGastos">$0</strong></div><div class="stat"><small>Resultado del día*</small><strong id="sResultado">$0</strong></div></div><div class="notice">*Resultado estimado: ventas registradas menos gastos del día. Los cobros son dinero recibido, no ventas nuevas.</div><div class="card" style="margin-top:13px"><div class="sectiontitle"><h2>Clientes con saldo pendiente</h2><button class="btn secondary small" onclick="showTab('clientes')">Ver clientes</button></div><div id="topDebtors"></div></div></section>
-<section id="clientes" class="panel"><div class="two"><div class="card"><h2>Agregar cliente</h2><form id="clientForm"><div class="field"><label>Nombre *</label><input id="cName" required maxlength="80" placeholder="Nombre del cliente"></div><div class="grid"><div class="field"><label>Teléfono</label><input id="cPhone" inputmode="tel" placeholder="Teléfono"></div><div class="field"><label>Precio por bidón ($)</label><input id="cPrice" type="number" min="0" step="0.01" value="0"></div></div><div class="field"><label>Dirección</label><input id="cAddress" placeholder="Dirección"></div><div class="grid"><div class="field"><label>Días habituales</label><input id="cDays" placeholder="Ej. lunes y jueves"></div><div class="field"><label>Nota</label><input id="cNote" placeholder="Indicaciones"></div></div><button class="btn" type="submit">Guardar cliente</button></form></div><div class="card"><h2>Buscar clientes</h2><div class="field"><input id="clientSearch" placeholder="Buscar por nombre, teléfono o dirección..."></div><div id="clientList"></div></div></div></section>
+<nav class="tabs" aria-label="Secciones">
+  <button class="tab active" data-tab="inicio">Resumen</button>
+  <button class="tab" data-tab="clientes">Clientes</button>
+  <button class="tab" data-tab="movimientos">Entregas y cobros</button>
+  <button class="tab" data-tab="historial">Historial</button>
+  <button class="tab" data-tab="informes">Informes</button>
+  <button class="tab" data-tab="datos">Datos y ajustes</button>
+  <button class="tab" data-tab="pedidos">Pedidos online</button>
+  <button class="tab" data-tab="catalogo">Administrar catálogo</button>
+</nav>
+<section id="inicio" class="panel active">
+  <div class="sectiontitle">
+    <h2>Resumen de hoy</h2>
+    <span id="todayLabel" class="muted"></span>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <small>Entregas de hoy</small>
+      <strong id="sEntregas">0</strong>
+    </div>
+    <div class="stat">
+      <small>Bidones devueltos</small>
+      <strong id="sDevoluciones">0</strong>
+    </div>
+    <div class="stat">
+      <small>Importe vendido</small>
+      <strong id="sVendido">$0</strong>
+    </div>
+    <div class="stat">
+      <small>Dinero cobrado</small>
+      <strong id="sCobrado">$0</strong>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <small>Deuda total de clientes</small>
+      <strong id="sDeuda">$0</strong>
+    </div>
+    <div class="stat">
+      <small>Bidones en clientes</small>
+      <strong id="sBidones">0</strong>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:13px">
+    <div class="sectiontitle">
+      <h2>Clientes con saldo pendiente</h2>
+      <button class="btn secondary small" onclick="showTab('clientes')">Ver clientes</button>
+    </div>
+    <div id="topDebtors"></div>
+  </div>
+</section>
+ <section id="clientes" class="panel"><div class="two"><div class="card"><h2>Agregar cliente</h2><form id="clientForm"><div class="field"><label>Nombre *</label><input id="cName" required maxlength="80" placeholder="Nombre del cliente"></div><div class="grid"><div class="field"><label>Teléfono</label><input id="cPhone" inputmode="tel" placeholder="Teléfono"></div><div class="field"><label>Precio por bidón ($)</label><input id="cPrice" type="number" min="0" step="0.01" value="0"></div></div><div class="field"><label>Dirección</label><input id="cAddress" placeholder="Dirección"></div><div class="grid"><div class="field"><label>Días habituales</label><input id="cDays" placeholder="Ej. lunes y jueves"></div><div class="field"><label>Nota</label><input id="cNote" placeholder="Indicaciones"></div></div><button class="btn" type="submit">Guardar cliente</button></form></div><div class="card"><h2>Buscar clientes</h2><div class="field"><input id="clientSearch" placeholder="Buscar por nombre, teléfono o dirección..."></div><div id="clientList"></div></div></div></section>
 <section id="movimientos" class="panel"><div class="two"><div class="card"><h2>Registrar movimiento</h2><form id="movementForm"><div class="field"><label>Cliente *</label><select id="mClient" required></select></div><div class="field"><label>Tipo de movimiento</label><select id="mType"><option value="entrega">Entrega de bidones</option><option value="devolucion">Devolución de bidones</option><option value="pago">Cobro / pago</option></select></div><div class="grid"><div class="field" id="qtyField"><label>Cantidad de bidones</label><input id="mQty" type="number" min="1" step="1" value="1"></div><div class="field" id="amountField"><label>Importe ($)</label><input id="mAmount" type="number" min="0.01" step="0.01" placeholder="0"></div></div><div class="field hidden" id="paymentMethodField">
  <label>Medio de pago</label>
  <select id="paymentMethod">
@@ -31,9 +83,61 @@
 
 <div class="field"><label>Nota</label><input id="mNote" placeholder="Opcional"></div><div id="autoPrice" class="muted" style="font-size:12px;margin-bottom:10px"></div><button class="btn" type="submit">Guardar movimiento</button></form></div><div class="card"><h2>Estado de cuenta</h2><div class="field"><label>Elegir cliente</label><select id="statementClient"></select></div><div id="statement"></div></div></div></section>
 <section id="historial" class="panel"><div class="card"><div class="sectiontitle"><h2>Historial de movimientos</h2><button class="btn secondary small" onclick="exportCSV()">Exportar CSV</button></div><div class="grid"><div class="field"><label>Cliente</label><select id="fClient"><option value="">Todos</option></select></div><div class="field"><label>Tipo</label><select id="fType"><option value="">Todos</option><option value="entrega">Entrega</option><option value="devolucion">Devolución</option><option value="pago">Cobro</option></select></div><div class="field"><label>Desde</label><input id="fFrom" type="date"></div><div class="field"><label>Hasta</label><input id="fTo" type="date"></div></div><div id="historyList"></div></div></section>
-<section id="gastos" class="panel"><div class="two"><div class="card"><h2>Registrar gasto</h2><form id="expenseForm"><div class="field"><label>Descripción *</label><input id="eDesc" required placeholder="Combustible, mantenimiento..."></div><div class="grid"><div class="field"><label>Categoría</label><select id="eCategory"><option>Combustible</option><option>Mantenimiento</option><option>Compra de mercadería</option><option>Servicios</option><option>Otro</option></select></div><div class="field"><label>Importe ($) *</label><input id="eAmount" type="number" min="0.01" step="0.01" required></div></div><div class="field"><label>Fecha</label><input id="eDate" type="date" required></div><button class="btn">Guardar gasto</button></form></div><div class="card"><h2>Gastos registrados</h2><div id="expenseList"></div></div></div></section>
-<section id="informes" class="panel"><div class="card"><h2>Informe mensual</h2><div class="field" style="max-width:240px"><label>Mes</label><input id="reportMonth" type="month"></div><div class="stats"><div class="stat"><small>Bidones entregados</small><strong id="rQty">0</strong></div><div class="stat"><small>Ventas</small><strong id="rSales">$0</strong></div><div class="stat"><small>Cobros</small><strong id="rPayments">$0</strong></div><div class="stat"><small>Gastos</small><strong id="rExpenses">$0</strong></div></div><div class="stat"><small>Resultado estimado del mes (ventas − gastos)</small><strong id="rNet">$0</strong></div><div class="actions" style="margin-top:12px"><button class="btn secondary" onclick="exportCSV()">Exportar movimientos CSV</button><button class="btn secondary" onclick="exportReportCSV()">Exportar informe CSV</button></div></div><div class="card"><h2>Stock de envases</h2><div class="notice">Para llevar un stock real, ingresá el stock inicial. Las entregas descuentan envases disponibles y las devoluciones los vuelven a sumar.</div><div class="grid" style="margin-top:12px"><div class="field"><label>Stock inicial de envases llenos</label><input id="stockInitial" type="number" min="0" step="1"></div><div class="field"><label>Ajuste de stock (+ / −)</label><input id="stockAdjust" type="number" step="1" placeholder="Ej. 10 o -2"></div></div><div class="actions"><button class="btn" onclick="saveStock()">Guardar stock</button><button class="btn secondary" onclick="applyAdjustment()">Aplicar ajuste</button></div><p>Stock estimado de envases llenos: <strong id="stockNow">0</strong></p><p>Envases en poder de clientes: <strong id="stockClients">0</strong></p></div></section>
-<section id="datos" class="panel">
+<section id="informes" class="panel">
+  <div class="card">
+    <h2>Informe mensual</h2>
+
+    <div class="field" style="max-width:240px">
+      <label>Mes</label>
+      <input id="reportMonth" type="month">
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <small>Bidones entregados</small>
+        <strong id="rQty">0</strong>
+      </div>
+      <div class="stat">
+        <small>Ventas</small>
+        <strong id="rSales">$0</strong>
+      </div>
+      <div class="stat">
+        <small>Cobros</small>
+        <strong id="rPayments">$0</strong>
+      </div>
+    </div>
+
+    <div class="actions" style="margin-top:12px">
+      <button class="btn secondary" onclick="exportCSV()">Exportar movimientos CSV</button>
+      <button class="btn secondary" onclick="exportReportCSV()">Exportar informe CSV</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Stock de envases</h2>
+    <div class="notice">Para llevar un stock real, ingresá el stock inicial. Las entregas descuentan envases disponibles y las devoluciones los vuelven a sumar.</div>
+
+    <div class="grid" style="margin-top:12px">
+      <div class="field">
+        <label>Stock inicial de envases llenos</label>
+        <input id="stockInitial" type="number" min="0" step="1">
+      </div>
+      <div class="field">
+        <label>Ajuste de stock (+ / −)</label>
+        <input id="stockAdjust" type="number" step="1" placeholder="Ej. 10 o -2">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" onclick="saveStock()">Guardar stock</button>
+      <button class="btn secondary" onclick="applyAdjustment()">Aplicar ajuste</button>
+    </div>
+
+    <p>Stock estimado de envases llenos: <strong id="stockNow">0</strong></p>
+    <p>Envases en poder de clientes: <strong id="stockClients">0</strong></p>
+  </div>
+</section>
+ <section id="datos" class="panel">
 
 <div class="card">
 <h2>Datos del negocio</h2>
@@ -531,7 +635,7 @@ function all(store){return new Promise((res,rej)=>{const r=db.transaction(store)
 function put(store,obj){return new Promise((res,rej)=>{const tx=db.transaction(store,'readwrite');tx.objectStore(store).put(obj);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}
 function del(store,id){return new Promise((res,rej)=>{const tx=db.transaction(store,'readwrite');tx.objectStore(store).delete(id);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}
 function replaceAll(store,items){return new Promise((res,rej)=>{const tx=db.transaction(store,'readwrite'),s=tx.objectStore(store);s.clear();items.forEach(x=>s.put(x));tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}
-let clients=[],movements=[],expenses=[],settings={businessName:'Agua Reparto',stockInitial:0,stockAdjust:0};
+let clients=[],movements=[],settings={businessName:'Agua Reparto',stockInitial:0,stockAdjust:0};
 const uid=()=>crypto.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random().toString(16).slice(2)}`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function clientName(id){return clients.find(c=>c.id===id)?.name||'Cliente eliminado';}
@@ -861,37 +965,33 @@ entregas.forEach(m => {
 
 function typeLabel(t){return t==='entrega'?'Entrega':t==='devolucion'?'Devolución':'Cobro';}
 function renderHome(){
- const picker=$('homeDate');
- const d=picker?.value||today();
- const ms=movements.filter(m=>m.date===d);
- const ex=expenses.filter(e=>e.date===d);
- const sum=(a,k)=>a.reduce((s,x)=>s+(Number(x[k])||0),0);
+  const picker=$('homeDate');
+  const d=picker?.value||today();
+  const ms=movements.filter(m=>m.date===d);
+  const sum=(a,k)=>a.reduce((s,x)=>s+(Number(x[k])||0),0);
 
- if($('todayLabel'))$('todayLabel').textContent=d;
+  if($('todayLabel'))$('todayLabel').textContent=d;
 
- $('sEntregas').textContent=sum(ms.filter(m=>m.type==='entrega'),'qty');
- $('sDevoluciones').textContent=sum(ms.filter(m=>m.type==='devolucion'),'qty');
+  $('sEntregas').textContent=sum(ms.filter(m=>m.type==='entrega'),'qty');
+  $('sDevoluciones').textContent=sum(ms.filter(m=>m.type==='devolucion'),'qty');
 
- const sales=sum(ms.filter(m=>m.type==='entrega'),'amount');
- const paid=sum(ms.filter(m=>m.type==='pago'),'amount');
- const cost=sum(ex,'amount');
+  const sales=sum(ms.filter(m=>m.type==='entrega'),'amount');
+  const paid=sum(ms.filter(m=>m.type==='pago'),'amount');
 
- $('sVendido').textContent=money(sales);
- $('sCobrado').textContent=money(paid);
- $('sGastos').textContent=money(cost);
- $('sResultado').textContent=money(sales-cost);
+  $('sVendido').textContent=money(sales);
+  $('sCobrado').textContent=money(paid);
 
- $('sDeuda').textContent=money(clients.reduce((s,c)=>s+totals(c.id).debt,0));
- $('sBidones').textContent=clients.reduce((s,c)=>s+totals(c.id).qty,0);
+  $('sDeuda').textContent=money(clients.reduce((s,c)=>s+totals(c.id).debt,0));
+  $('sBidones').textContent=clients.reduce((s,c)=>s+totals(c.id).qty,0);
 
- const debtors=clients.map(c=>({c,t:totals(c.id)}))
-  .filter(x=>x.t.debt>0)
-  .sort((a,b)=>b.t.debt-a.t.debt)
-  .slice(0,6);
+  const debtors=clients.map(c=>({c,t:totals(c.id)}))
+    .filter(x=>x.t.debt>0)
+    .sort((a,b)=>b.t.debt-a.t.debt)
+    .slice(0,6);
 
- $('topDebtors').innerHTML=debtors.length
-  ?debtors.map(x=>`<div class="rowitem rowhead"><strong>${esc(x.c.name)}</strong><b class="negative">${money(x.t.debt)}</b></div>`).join('')
-  :'<div class="empty">No hay saldos pendientes.</div>';
+  $('topDebtors').innerHTML=debtors.length
+    ?debtors.map(x=>`<div class="rowitem rowhead"><strong>${esc(x.c.name)}</strong><b class="negative">${money(x.t.debt)}</b></div>`).join('')
+    :'<div class="empty">No hay saldos pendientes.</div>';
 }
  function renderHistory(){
  let arr=movements.slice();
@@ -911,9 +1011,28 @@ function renderHome(){
   ?arr.map(m=>`<div class="rowitem"><div class="rowhead"><div><strong>${esc(clientName(m.clientId))} · ${typeLabel(m.type)}</strong><span class="muted">${m.date} · ${m.type==='pago'?'':`${m.qty} bidón(es) · `}${esc(m.note||'')}</span></div><div class="right"><b>${money(m.amount)}</b><div style="margin-top:5px"><button class="btn danger small" onclick="deleteMovement('${m.id}')">Eliminar</button></div></div></div></div>`).join('')
   :'<div class="empty">No hay movimientos para esos filtros.</div>';
 }
-function renderExpenses(){const arr=expenses.slice().sort((a,b)=>b.date.localeCompare(a.date));$('expenseList').innerHTML=arr.length?arr.map(e=>`<div class="rowitem"><div class="rowhead"><div><strong>${esc(e.description)}</strong><span class="muted">${e.date} · ${esc(e.category)}</span></div><div class="right"><b>${money(e.amount)}</b><div><button class="btn danger small" style="margin-top:5px" onclick="deleteExpense('${e.id}')">Eliminar</button></div></div></div></div>`).join(''):'<div class="empty">Todavía no hay gastos.</div>';}
-function renderReport(){const month=$('reportMonth').value||monthNow(),ms=movements.filter(m=>m.date.startsWith(month)),ex=expenses.filter(e=>e.date.startsWith(month));const sum=(a,k)=>a.reduce((s,x)=>s+(Number(x[k])||0),0);const sales=sum(ms.filter(m=>m.type==='entrega'),'amount'),paid=sum(ms.filter(m=>m.type==='pago'),'amount'),cost=sum(ex,'amount');$('rQty').textContent=sum(ms.filter(m=>m.type==='entrega'),'qty');$('rSales').textContent=money(sales);$('rPayments').textContent=money(paid);$('rExpenses').textContent=money(cost);$('rNet').textContent=money(sales-cost);const filled=Number(settings.stockInitial||0)+Number(settings.stockAdjust||0)-movements.filter(m=>m.type==='entrega').reduce((s,m)=>s+m.qty,0)+movements.filter(m=>m.type==='devolucion').reduce((s,m)=>s+m.qty,0);$('stockNow').textContent=filled;$('stockClients').textContent=clients.reduce((s,c)=>s+totals(c.id).qty,0);$('stockInitial').value=settings.stockInitial||0;}
-function renderPaymentQRs(){
+function renderReport(){
+  const month=$('reportMonth').value||monthNow();
+  const ms=movements.filter(m=>m.date.startsWith(month));
+  const sum=(a,k)=>a.reduce((s,x)=>s+(Number(x[k])||0),0);
+
+  const sales=sum(ms.filter(m=>m.type==='entrega'),'amount');
+  const paid=sum(ms.filter(m=>m.type==='pago'),'amount');
+
+  $('rQty').textContent=sum(ms.filter(m=>m.type==='entrega'),'qty');
+  $('rSales').textContent=money(sales);
+  $('rPayments').textContent=money(paid);
+
+  const filled=Number(settings.stockInitial||0)
+    +Number(settings.stockAdjust||0)
+    -movements.filter(m=>m.type==='entrega').reduce((s,m)=>s+m.qty,0)
+    +movements.filter(m=>m.type==='devolucion').reduce((s,m)=>s+m.qty,0);
+
+  $('stockNow').textContent=filled;
+  $('stockClients').textContent=clients.reduce((s,c)=>s+totals(c.id).qty,0);
+  $('stockInitial').value=settings.stockInitial||0;
+}
+ function renderPaymentQRs(){
  const box=$('paymentQRDisplay');
  if(!box)return;
 
@@ -986,13 +1105,13 @@ function render(){
   renderHome();
   renderClients();
   renderHistory();
-  renderExpenses();
   renderStatement();
   renderReport();
   $('businessTitle').textContent=settings.businessName||'Agua Reparto';
   $('businessName').value=settings.businessName||'Agua Reparto';
   renderPaymentQRs();
-}$('clientForm').addEventListener('submit',async e=>{e.preventDefault();const c={id:uid(),name:$('cName').value.trim(),phone:$('cPhone').value.trim(),address:$('cAddress').value.trim(),price:Number($('cPrice').value)||0,days:$('cDays').value.trim(),note:$('cNote').value.trim(),createdAt:new Date().toISOString()};if(!c.name)return alert('Ingresá el nombre del cliente.');await put('clients',c);e.target.reset();$('cPrice').value=0;await load();showTab('clientes');});
+}
+$('clientForm').addEventListener('submit',async e=>{e.preventDefault();const c={id:uid(),name:$('cName').value.trim(),phone:$('cPhone').value.trim(),address:$('cAddress').value.trim(),price:Number($('cPrice').value)||0,days:$('cDays').value.trim(),note:$('cNote').value.trim(),createdAt:new Date().toISOString()};if(!c.name)return alert('Ingresá el nombre del cliente.');await put('clients',c);e.target.reset();$('cPrice').value=0;await load();showTab('clientes');});
 window.editClient=async id=>{const c=clients.find(x=>x.id===id);if(!c)return;const name=prompt('Nombre del cliente:',c.name);if(name===null)return;if(!name.trim())return alert('El nombre no puede quedar vacío.');const price=prompt('Precio por bidón:',c.price);if(price===null)return;const n=Number(price);if(!Number.isFinite(n)||n<0)return alert('Precio inválido.');const phone=prompt('Teléfono:',c.phone||'');if(phone===null)return;const address=prompt('Dirección:',c.address||'');if(address===null)return;const days=prompt('Días habituales:',c.days||'');if(days===null)return;const note=prompt('Nota:',c.note||'');if(note===null)return;Object.assign(c,{name:name.trim(),price:n,phone,address,days,note});await put('clients',c);await load();};
 window.deleteClient=async id=>{const c=clients.find(x=>x.id===id);if(!c)return;const has=movements.some(m=>m.clientId===id);if(has)return alert('Este cliente tiene movimientos. Conservá su historial; no se puede eliminar desde aquí.');if(confirm(`¿Eliminar al cliente ${c.name}?`)){await del('clients',id);await load();}};
 $('clientSearch').addEventListener('input',renderClients);
@@ -1013,8 +1132,6 @@ $('mType').addEventListener('change',()=>{
 window.shareStatement=id=>{const c=clients.find(x=>x.id===id);if(!c)return;const t=totals(id);const msg=`Estado de cuenta - ${c.name}\nVentas: ${money(t.sales)}\nCobros: ${money(t.paid)}\nSaldo pendiente: ${money(t.debt)}\nBidones en su poder: ${t.qty}`;const phone=(c.phone||'').replace(/\D/g,'');window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,'_blank','noopener');};
 window.deleteMovement=async id=>{if(!confirm('¿Eliminar este movimiento? Esta acción modifica el saldo del cliente.'))return;await del('movements',id);await load();};
 ['fClient','fType','fFrom','fTo'].forEach(id=>$(id).addEventListener('change',renderHistory));
-$('expenseForm').addEventListener('submit',async e=>{e.preventDefault();const amount=Number($('eAmount').value);if(!Number.isFinite(amount)||amount<=0)return alert('Ingresá un importe válido.');await put('expenses',{id:uid(),description:$('eDesc').value.trim(),category:$('eCategory').value,amount,date:$('eDate').value,createdAt:new Date().toISOString()});e.target.reset();$('eDate').value=today();await load();});
-window.deleteExpense=async id=>{if(confirm('¿Eliminar este gasto?')){await del('expenses',id);await load();}};
 $('reportMonth').addEventListener('change',renderReport);
   if($('homeDate')){  $('homeDate').addEventListener('change',renderHome); }
 window.saveStock=async()=>{settings.stockInitial=Math.max(0,Number($('stockInitial').value)||0);await put('settings',{key:'main',...settings});await load();};
@@ -1054,12 +1171,87 @@ window.saveSettings=async()=>{settings.businessName=$('businessName').value.trim
  }
 };
 function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-window.backup=()=>download(`agua-reparto-copia-${today()}.json`,JSON.stringify({format:'agua-reparto-backup-v1',exportedAt:new Date().toISOString(),clients,movements,expenses,settings},null,2),'application/json');
-$('restoreFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(data.format!=='agua-reparto-backup-v1'||!Array.isArray(data.clients)||!Array.isArray(data.movements)||!Array.isArray(data.expenses))throw Error('Formato incorrecto');if(!confirm('La restauración reemplazará todos los datos actuales. ¿Continuar?'))return;await replaceAll('clients',data.clients);await replaceAll('movements',data.movements);await replaceAll('expenses',data.expenses);settings={businessName:'Agua Reparto',stockInitial:0,stockAdjust:0,...(data.settings||{})};await put('settings',{key:'main',...settings});await load();alert('Copia restaurada correctamente.');}catch(err){alert('No se pudo restaurar la copia: '+err.message);}finally{e.target.value='';}});
-window.clearAll=async()=>{if(!confirm('¿Seguro que querés borrar TODOS los clientes, movimientos, gastos y ajustes?'))return;if(!confirm('Esta acción no se puede deshacer. ¿Borrar definitivamente?'))return;await Promise.all(['clients','movements','expenses'].map(s=>replaceAll(s,[])));settings={businessName:'Agua Reparto',stockInitial:0,stockAdjust:0};await put('settings',{key:'main',...settings});await load();showTab('inicio');};
-window.exportCSV=()=>{const rows=[['Fecha','Cliente','Tipo','Cantidad','Importe','Nota'],...movements.map(m=>[m.date,clientName(m.clientId),typeLabel(m.type),m.qty||0,m.amount||0,m.note||''])];download(`movimientos-${today()}.csv`,'\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n'),'text/csv;charset=utf-8');};
-window.exportReportCSV=()=>{const month=$('reportMonth').value||monthNow(),ms=movements.filter(m=>m.date.startsWith(month)),ex=expenses.filter(e=>e.date.startsWith(month));const sum=(a,k)=>a.reduce((s,x)=>s+(Number(x[k])||0),0);const rows=[['Informe mensual',month],['Bidones entregados',sum(ms.filter(m=>m.type==='entrega'),'qty')],['Ventas',sum(ms.filter(m=>m.type==='entrega'),'amount')],['Cobros',sum(ms.filter(m=>m.type==='pago'),'amount')],['Gastos',sum(ex,'amount')],['Resultado ventas menos gastos',sum(ms.filter(m=>m.type==='entrega'),'amount')-sum(ex,'amount')]];download(`informe-${month}.csv`,'\ufeff'+rows.map(r=>r.join(';')).join('\n'),'text/csv;charset=utf-8');};
-async function load(){
+window.backup=()=>download(`agua-reparto-copia-${today()}.json`,JSON.stringify({format:'agua-reparto-backup-v1',exportedAt:new Date().toISOString(),clients,movements,settings},null,2),'application/json');
+$('restoreFile').addEventListener('change',async e=>{
+  const f=e.target.files[0];
+  if(!f)return;
+
+  try{
+    const data=JSON.parse(await f.text());
+
+    if(
+      data.format!=='agua-reparto-backup-v1'||
+      !Array.isArray(data.clients)||
+      !Array.isArray(data.movements)
+    ){
+      throw Error('Formato incorrecto');
+    }
+
+    if(!confirm('La restauración reemplazará todos los datos actuales. ¿Continuar?'))return;
+
+    await replaceAll('clients',data.clients);
+    await replaceAll('movements',data.movements);
+
+    // Compatibilidad con copias antiguas que contienen gastos
+    if(Array.isArray(data.expenses)){
+      await replaceAll('expenses',data.expenses);
+    }
+
+    settings={
+      businessName:'Agua Reparto',
+      stockInitial:0,
+      stockAdjust:0,
+      ...(data.settings||{})
+    };
+
+    await put('settings',{key:'main',...settings});
+    await load();
+
+    alert('Copia restaurada correctamente.');
+  }catch(err){
+    alert('No se pudo restaurar la copia: '+err.message);
+  }finally{
+    e.target.value='';
+  }
+});
+window.clearAll=async()=>{
+  if(!confirm('¿Seguro que querés borrar TODOS los clientes, movimientos y ajustes?'))return;
+  if(!confirm('Esta acción no se puede deshacer. ¿Borrar definitivamente?'))return;
+
+  await Promise.all(
+    ['clients','movements','expenses'].map(s=>replaceAll(s,[]))
+  );
+
+  settings={
+    businessName:'Agua Reparto',
+    stockInitial:0,
+    stockAdjust:0
+  };
+
+  await put('settings',{key:'main',...settings});
+  await load();
+  showTab('inicio');
+};
+ window.exportCSV=()=>{const rows=[['Fecha','Cliente','Tipo','Cantidad','Importe','Nota'],...movements.map(m=>[m.date,clientName(m.clientId),typeLabel(m.type),m.qty||0,m.amount||0,m.note||''])];download(`movimientos-${today()}.csv`,'\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n'),'text/csv;charset=utf-8');};
+window.exportReportCSV=()=>{
+  const month=$('reportMonth').value||monthNow();
+  const ms=movements.filter(m=>m.date.startsWith(month));
+  const sum=(a,k)=>a.reduce((s,x)=>s+(Number(x[k])||0),0);
+
+  const rows=[
+    ['Informe mensual',month],
+    ['Bidones entregados',sum(ms.filter(m=>m.type==='entrega'),'qty')],
+    ['Ventas',sum(ms.filter(m=>m.type==='entrega'),'amount')],
+    ['Cobros',sum(ms.filter(m=>m.type==='pago'),'amount')]
+  ];
+
+  download(
+    `informe-${month}.csv`,
+    '\ufeff'+rows.map(r=>r.join(';')).join('\n'),
+    'text/csv;charset=utf-8'
+  );
+};
+ async function load(){
  if(!db){
   console.error('La base de datos todavía no está abierta.');
   return;
@@ -1067,7 +1259,7 @@ async function load(){
 
  clients=await all('clients');
  movements=await all('movements');
- expenses=await all('expenses');
+ 
 
  const s=await all('settings');
  const main=s.find(x=>x.key==='main');
@@ -1076,8 +1268,17 @@ async function load(){
 
  render();
 }
- (async()=>{try{db=await openDB();$('mDate').value=today();$('eDate').value=today();$('reportMonth').value=monthNow();await load();}catch(err){alert('No se pudo iniciar el almacenamiento local. Probá con un navegador actualizado. '+err.message);}})();
-  if($('homeDate'))$('homeDate').value=today();
+(async()=>{
+  try{
+    db=await openDB();
+    $('mDate').value=today();
+    $('reportMonth').value=monthNow();
+    await load();
+  }catch(err){
+    alert('No se pudo iniciar el almacenamiento local. Probá con un navegador actualizado. '+err.message);
+  }
+})();
+ if($('homeDate'))$('homeDate').value=today();
  // ===== ADMINISTRAR CATÁLOGO =====
 
 async function loadAdminProducts() {
