@@ -330,21 +330,123 @@ ${(o.status || 'pendiente').toLowerCase() === 'pendiente'
       : '<p class="empty">Todavía no hay pedidos.</p>';
 }
 
- async function markOrderDelivered(orderId) {
-  const { error } = await supabaseClient
+
+async function markOrderDelivered(orderId) {
+  // Buscar el pedido cargado
+  const order = onlineOrders.find(o => o.id === orderId);
+
+  if (!order) {
+    alert('No se encontró el pedido. Actualizá los pedidos e intentá nuevamente.');
+    return;
+  }
+
+  if ((order.status || 'pendiente').toLowerCase() !== 'pendiente') {
+    alert('Este pedido ya no está pendiente.');
+    return;
+  }
+
+  // Buscar la ficha del cliente en Supabase
+  const client = onlineClients.find(
+    c => c.user_id && c.user_id === order.user_id
+  );
+
+  if (!client) {
+    alert('No se encontró la ficha de este cliente en Supabase. No se registró la entrega.');
+    return;
+  }
+
+  // Comprobar los productos del pedido
+  const items = Array.isArray(order.items) ? order.items : [];
+
+  if (!items.length) {
+    alert('El pedido no tiene productos. No se registró la entrega.');
+    return;
+  }
+
+  // Contar solamente bidones retornables de 20 y 12 litros
+  let cantidadRetornable = 0;
+
+  items.forEach(item => {
+    const nombre = String(item.name || '').trim().toLocaleLowerCase('es');
+    const cantidad = Number(item.quantity) || 0;
+
+    if (
+      nombre === 'bidón de 20 litros' ||
+      nombre === 'bidón de 12 litros'
+    ) {
+      cantidadRetornable += cantidad;
+    }
+  });
+
+  // Preparar detalle completo del pedido
+  const detalle = items.map(item =>
+    `${item.name || 'Producto'} x ${Number(item.quantity) || 0}`
+  ).join(', ');
+
+  const nota = `Pedido online ${order.id}. Productos: ${detalle}`;
+
+  // Fecha del pedido en formato YYYY-MM-DD
+  const fechaPedido = new Date(order.created_at || Date.now());
+
+  const fecha = [
+    fechaPedido.getFullYear(),
+    String(fechaPedido.getMonth() + 1).padStart(2, '0'),
+    String(fechaPedido.getDate()).padStart(2, '0')
+  ].join('-');
+
+  const total = Number(order.total);
+
+  if (!Number.isFinite(total) || total < 0) {
+    alert('El importe del pedido no es válido. No se registró la entrega.');
+    return;
+  }
+
+  // ID fijo para impedir movimientos duplicados del mismo pedido
+  const movimiento = {
+    id: `pedido-${order.id}`,
+    business_id: BUSINESS_ID,
+    cid: client.id,
+    tipo: 'entrega',
+    fecha,
+    nota,
+    cantidad: cantidadRetornable,
+    total
+  };
+
+  // Registrar el movimiento en Supabase
+  const { error: movementError } = await supabaseClient
+    .from('movements')
+    .upsert(movimiento, {
+      onConflict: 'id',
+      ignoreDuplicates: true
+    });
+
+  if (movementError) {
+    alert('No se pudo registrar la entrega: ' + movementError.message);
+    return;
+  }
+
+  // Cambiar el estado del pedido después de registrar el movimiento
+  const { error: orderError } = await supabaseClient
     .from('online_orders')
     .update({ status: 'entregado' })
     .eq('id', orderId)
     .eq('business_id', BUSINESS_ID);
 
-  if (error) {
-    alert('No se pudo actualizar el pedido: ' + error.message);
+  if (orderError) {
+    alert(
+      'El movimiento quedó registrado, pero no se pudo actualizar el pedido. ' +
+      'Podés volver a intentarlo sin duplicar la entrega. Error: ' +
+      orderError.message
+    );
     return;
   }
 
   await loadOnlineOrders();
-  alert('¡Pedido marcado como entregado!');
+
+  alert('¡Pedido entregado y registrado en la cuenta corriente del cliente!');
 }
+
 async function loadOnlineOrders() {
   const message = document.getElementById('ordersMessage');
   message.textContent = 'Cargando pedidos...';
