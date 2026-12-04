@@ -684,6 +684,40 @@ async function renderStatement(){
 
     const bidonesPendientes = bidonesEntregados - bidonesDevueltos;
     const saldo = ventas - cobros;
+   // Resumir unidades por producto de todas las entregas
+const unidadesPorProducto = {};
+
+entregas.forEach(m => {
+  let productos = [];
+
+  // Movimientos nuevos: detalle guardado en la columna items
+  if (Array.isArray(m.items) && m.items.length) {
+    productos = m.items;
+  } else {
+    // Movimientos anteriores: recuperar el detalle desde la nota
+    const coincidencia = String(m.nota || '').match(/Productos:\s*(.*)/i);
+
+    if (coincidencia) {
+      productos = coincidencia[1].split(',').map(texto => {
+        const partes = texto.trim().match(/^(.*?)\s+x\s+(\d+)$/i);
+
+        return partes
+          ? { name: partes[1].trim(), quantity: Number(partes[2]) }
+          : null;
+      }).filter(Boolean);
+    }
+  }
+
+  productos.forEach(item => {
+    const nombre = String(item.name || 'Producto').trim();
+    const cantidad = Number(item.quantity) || 0;
+
+    if (nombre && cantidad > 0) {
+      unidadesPorProducto[nombre] =
+        (unidadesPorProducto[nombre] || 0) + cantidad;
+    }
+  });
+});
 
     $('statement').innerHTML = `
       <div class="rowitem">
@@ -726,6 +760,19 @@ async function renderStatement(){
           <strong>${bidonesPendientes}</strong>
         </div>
       </div>
+      <h3>Unidades por producto</h3>
+
+<div class="rowitem">
+  ${Object.keys(unidadesPorProducto).length
+    ? Object.entries(unidadesPorProducto).map(([nombre, cantidad]) => `
+        <div class="rowhead">
+          <span>${escapeOrder(nombre)}</span>
+          <strong>${cantidad} unidades</strong>
+        </div>
+      `).join('')
+    : '<p class="muted">Todavía no hay productos registrados.</p>'
+  }
+</div>
 
       <h3>Historial de movimientos</h3>
 
