@@ -403,15 +403,19 @@ async function markOrderDelivered(orderId) {
 
   // ID fijo para impedir movimientos duplicados del mismo pedido
   const movimiento = {
-    id: `pedido-${order.id}`,
-    business_id: BUSINESS_ID,
-    cid: client.id,
-    tipo: 'entrega',
-    fecha,
-    nota,
-    cantidad: cantidadRetornable,
-    total
-  };
+  id: `pedido-${order.id}`,
+  business_id: BUSINESS_ID,
+  cid: client.id,
+  tipo: 'entrega',
+  fecha,
+  nota,
+  cantidad: cantidadRetornable,
+  total,
+  items: items.map(item => ({
+    name: String(item.name || 'Producto'),
+    quantity: Number(item.quantity) || 0
+  }))
+};
 
   // Registrar el movimiento en Supabase
   const { error: movementError } = await supabaseClient
