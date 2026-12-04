@@ -621,7 +621,8 @@ function renderClients(){
     '<div class="empty">Todavía no hay clientes.</div>';
 }
  
-function renderStatement(){
+
+async function renderStatement(){
   const id = $('statementClient').value;
 
   if(!id){
@@ -629,63 +630,137 @@ function renderStatement(){
     return;
   }
 
-  // Comprobamos si es un cliente registrado desde la app Clientes
+  // Comprobar si es un cliente registrado desde Agua Reparto Clientes
   const onlineClient = onlineClients.find(c => c.id === id);
 
   if(onlineClient){
-    const orders = onlineOrders
-      .filter(o => o.user_id === onlineClient.user_id)
-      .sort((a,b) => new Date(b.created_at) - new Date(a.created_at));
+
+    $('statement').innerHTML =
+      '<div class="empty">Cargando cuenta corriente...</div>';
+
+    // Consultar movimientos reales del cliente en Supabase
+    const { data: ms, error } = await supabaseClient
+      .from('movements')
+      .select('id,tipo,fecha,nota,cantidad,total,monto,created_at')
+      .eq('business_id', BUSINESS_ID)
+      .eq('cid', onlineClient.id)
+      .order('fecha', { ascending: false });
+
+    if(error){
+      $('statement').innerHTML =
+        '<div class="empty">No se pudo cargar la cuenta corriente: ' +
+        escapeOrder(error.message) + '</div>';
+      return;
+    }
+
+    // Evitar mostrar datos si mientras cargaba se eligió otro cliente
+    if($('statementClient').value !== id) return;
+
+    const movimientos = ms || [];
+
+    const entregas = movimientos.filter(m => m.tipo === 'entrega');
+    const devoluciones = movimientos.filter(m => m.tipo === 'devolucion');
+    const pagos = movimientos.filter(m => m.tipo === 'pago');
+
+    const ventas = entregas.reduce(
+      (s,m) => s + (Number(m.total) || 0), 0
+    );
+
+    const cobros = pagos.reduce(
+      (s,m) => s + (Number(m.monto ?? m.total) || 0), 0
+    );
+
+    const bidonesEntregados = entregas.reduce(
+      (s,m) => s + (Number(m.cantidad) || 0), 0
+    );
+
+    const bidonesDevueltos = devoluciones.reduce(
+      (s,m) => s + (Number(m.cantidad) || 0), 0
+    );
+
+    const bidonesPendientes = bidonesEntregados - bidonesDevueltos;
+    const saldo = ventas - cobros;
 
     $('statement').innerHTML = `
       <div class="rowitem">
-        <strong>${esc(onlineClient.name)}</strong>
-        <p class="muted">${esc(onlineClient.phone || 'Sin teléfono')}</p>
-        <p class="muted">${esc(onlineClient.address || 'Sin dirección')}</p>
+        <strong>${escapeOrder(onlineClient.name)}</strong>
+        <p class="muted">${escapeOrder(onlineClient.phone || 'Sin teléfono')}</p>
+        <p class="muted">${escapeOrder(onlineClient.address || 'Sin dirección')}</p>
         <span class="pill">Cliente online</span>
       </div>
 
       <div class="stats">
         <div class="stat">
-          <small>Pedidos realizados</small>
-          <strong>${orders.length}</strong>
+          <small>Total entregas</small>
+          <strong>${money(ventas)}</strong>
+        </div>
+
+        <div class="stat">
+          <small>Total pagos</small>
+          <strong>${money(cobros)}</strong>
+        </div>
+
+        <div class="stat">
+          <small>Saldo pendiente</small>
+          <strong class="${saldo > 0 ? 'negative' : 'positive'}">
+            ${money(saldo)}
+          </strong>
+        </div>
+
+        <div class="stat">
+          <small>Bidones entregados</small>
+          <strong>${bidonesEntregados}</strong>
+        </div>
+
+        <div class="stat">
+          <small>Bidones devueltos</small>
+          <strong>${bidonesDevueltos}</strong>
+        </div>
+
+        <div class="stat">
+          <small>Bidones pendientes</small>
+          <strong>${bidonesPendientes}</strong>
         </div>
       </div>
 
-      <h3>Historial de pedidos</h3>
+      <h3>Historial de movimientos</h3>
 
-      ${orders.length ? orders.map(o => `
-        <div class="rowitem">
-          <div class="rowhead">
-            <strong>Pedido</strong>
-            <strong>${money(o.total)}</strong>
+      ${movimientos.length ? movimientos.map(m => {
+        const importe = m.tipo === 'pago'
+          ? Number(m.monto ?? m.total) || 0
+          : Number(m.total) || 0;
+
+        const etiqueta = m.tipo === 'entrega'
+          ? 'Entrega'
+          : m.tipo === 'devolucion'
+            ? 'Devolución'
+            : 'Pago';
+
+        return `
+          <div class="rowitem">
+            <div class="rowhead">
+              <strong>${etiqueta}</strong>
+              <strong>${money(importe)}</strong>
+            </div>
+
+            <p class="muted">${escapeOrder(m.fecha || '')}</p>
+
+            ${m.tipo !== 'pago'
+              ? `<p>Unidades: ${Number(m.cantidad) || 0}</p>`
+              : ''}
+
+            ${m.nota
+              ? `<p class="muted">${escapeOrder(m.nota)}</p>`
+              : ''}
           </div>
-
-          <p class="muted">
-            ${o.created_at
-              ? new Date(o.created_at).toLocaleString('es-AR')
-              : 'Fecha no disponible'}
-          </p>
-
-          <p>
-            ${(Array.isArray(o.items) ? o.items : []).map(i =>
-              `${escapeOrder(i.name || 'Producto')} × ${Number(i.quantity) || 0}`
-            ).join('<br>')}
-          </p>
-
-          <span class="pill">${escapeOrder(o.status || 'pendiente')}</span>
-
-          ${o.notes
-            ? `<p class="muted">Nota: ${escapeOrder(o.notes)}</p>`
-            : ''}
-        </div>
-      `).join('') : '<div class="empty">Este cliente todavía no tiene pedidos.</div>'}
+        `;
+      }).join('') : '<div class="empty">Este cliente todavía no tiene movimientos.</div>'}
     `;
 
     return;
   }
 
-  // Estado de cuenta de clientes locales
+  // Desde acá continúa el estado de cuenta local sin modificaciones
   const t = totals(id);
   const ms = movements
     .filter(m => m.clientId === id)
@@ -732,6 +807,7 @@ function renderStatement(){
     </div>
   `;
 }
+
 function typeLabel(t){return t==='entrega'?'Entrega':t==='devolucion'?'Devolución':'Cobro';}
 function renderHome(){
  const picker=$('homeDate');
